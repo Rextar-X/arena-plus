@@ -2,12 +2,13 @@
 import { useState } from 'react';
 import {
   LayoutDashboard, Compass, FolderOpen, Brain, Settings,
-  ChevronRight, Plus, User, Zap, BookOpen, Inbox
+  ChevronRight, Plus, User, Zap, BookOpen, Inbox, Sparkles
 } from 'lucide-react';
 import useResearchStore from '../store/useResearchStore';
 
 const NAV_ITEMS = [
   { id: 'dashboard', label: 'Dashboard', icon: LayoutDashboard },
+  { id: 'landing', label: '3D Hero Page', icon: Sparkles },
   { id: 'explore', label: 'Explore', icon: Compass },
   { id: 'channels', label: 'My Channels', icon: FolderOpen },
   { id: 'ai-brain', label: 'AI Brain', icon: Brain },

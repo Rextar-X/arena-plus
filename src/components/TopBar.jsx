@@ -1,6 +1,6 @@
 // src/components/TopBar.jsx
 import { useState, useRef, useEffect } from 'react';
-import { Search, Plus, X, Layers, FileText, BookOpen } from 'lucide-react';
+import { Search, Plus, X, Layers, FileText, BookOpen, Sparkles } from 'lucide-react';
 import useStore from '../store/useStore';
 import useResearchStore from '../store/useResearchStore';
 
@@ -178,14 +178,25 @@ export default function TopBar({ onNavigate, onCreateChannel }) {
         )}
       </div>
 
-      {/* Create */}
-      <button
-        onClick={onCreateChannel}
-        className="btn-primary flex items-center gap-1.5 shrink-0"
-      >
-        <Plus size={14} />
-        <span>New Channel</span>
-      </button>
+      {/* Action Buttons */}
+      <div className="flex items-center gap-2 shrink-0">
+        <button
+          onClick={() => onNavigate('landing')}
+          className="btn-secondary flex items-center gap-1.5 text-xs text-charcoal-800 border border-gray-200 hover:border-charcoal-400 px-3 py-1.5 rounded-sm"
+          title="Open interactive 3D Hero Landing Page"
+        >
+          <Sparkles size={13} className="text-amber-500" />
+          <span>3D Hero</span>
+        </button>
+
+        <button
+          onClick={onCreateChannel}
+          className="btn-primary flex items-center gap-1.5 shrink-0"
+        >
+          <Plus size={14} />
+          <span>New Channel</span>
+        </button>
+      </div>
     </header>
   );
 }

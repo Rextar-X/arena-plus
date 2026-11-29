@@ -13,9 +13,10 @@ import Settings from './pages/Settings';
 import ResearchStudio from './pages/ResearchStudio';
 import ProjectView from './pages/ProjectView';
 import HeroLanding from './components/HeroLanding';
+import AnimatedHeroLanding from './components/AnimatedHeroLanding';
 
 export default function App() {
-  const [page, setPage] = useState('dashboard');
+  const [page, setPage] = useState('landing');
   const [activeChannelId, setActiveChannelId] = useState(null);
   const [activeProjectId, setActiveProjectId] = useState(null);
   const [showCreateChannel, setShowCreateChannel] = useState(false);
@@ -116,6 +117,15 @@ export default function App() {
     page === 'channel' ? 'channels'
     : page === 'project' ? 'research-studio'
     : page;
+
+  if (page === 'landing') {
+    return (
+      <AnimatedHeroLanding 
+        onEnterApp={() => setPage('dashboard')} 
+        onNavigateSection={(t) => handleNavigate(t)}
+      />
+    );
+  }
 
   return (
     <div className="flex h-screen overflow-hidden bg-cream-100">
