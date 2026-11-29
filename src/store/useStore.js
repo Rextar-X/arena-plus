@@ -196,21 +196,23 @@ const useStore = create(
 
       // ── Search ────────────────────────────────────────────
       search: (query) => {
-        if (!query.trim()) return { channels: [], blocks: [] };
-        const q = query.toLowerCase();
-        const { channels, blocks } = get();
+        if (!query || typeof query !== 'string' || !query.trim()) {
+          return { channels: [], blocks: [] };
+        }
+        const q = query.toLowerCase().trim();
+        const { channels = [], blocks = [] } = get();
         return {
-          channels: channels.filter(
+          channels: (channels || []).filter(
             (ch) =>
-              ch.title.toLowerCase().includes(q) ||
-              ch.description.toLowerCase().includes(q)
+              (ch?.title || '').toLowerCase().includes(q) ||
+              (ch?.description || '').toLowerCase().includes(q)
           ),
-          blocks: blocks.filter(
+          blocks: (blocks || []).filter(
             (blk) =>
-              blk.title.toLowerCase().includes(q) ||
-              blk.content.toLowerCase().includes(q) ||
-              blk.description.toLowerCase().includes(q) ||
-              blk.url.toLowerCase().includes(q)
+              (blk?.title || '').toLowerCase().includes(q) ||
+              (blk?.content || '').toLowerCase().includes(q) ||
+              (blk?.description || '').toLowerCase().includes(q) ||
+              (blk?.url || '').toLowerCase().includes(q)
           ),
         };
       },

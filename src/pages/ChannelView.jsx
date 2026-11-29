@@ -43,8 +43,12 @@ export default function ChannelView({ channelId, channels, blocks, onNavigate })
     );
   }
 
-  // Track view
-  trackView('channel', channelId, channel.title);
+  // Track view safely in useEffect
+  useEffect(() => {
+    if (channel && channelId) {
+      trackView('channel', channelId, channel.title);
+    }
+  }, [channelId, channel?.title, trackView]);
 
   const isConnectedBlock = (blockId) =>
     connections.some((c) => c.blockId === blockId && c.channelId === channelId);
@@ -59,11 +63,15 @@ export default function ChannelView({ channelId, channels, blocks, onNavigate })
   });
 
   const filteredBlocks = searchQuery
-    ? sortedBlocks.filter((b) =>
-        b.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
-        b.content.toLowerCase().includes(searchQuery.toLowerCase()) ||
-        b.description.toLowerCase().includes(searchQuery.toLowerCase())
-      )
+    ? sortedBlocks.filter((b) => {
+        const sq = searchQuery.toLowerCase().trim();
+        return (
+          (b?.title || '').toLowerCase().includes(sq) ||
+          (b?.content || '').toLowerCase().includes(sq) ||
+          (b?.description || '').toLowerCase().includes(sq) ||
+          (b?.url || '').toLowerCase().includes(sq)
+        );
+      })
     : sortedBlocks;
 
   const handleAddBlock = (data) => {

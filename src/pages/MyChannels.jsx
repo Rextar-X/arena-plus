@@ -7,12 +7,14 @@ export default function MyChannels({ channels, blocks, onNavigate, onCreateChann
   const [query, setQuery] = useState('');
 
   const filtered = query
-    ? channels.filter(
-        (ch) =>
-          ch.title.toLowerCase().includes(query.toLowerCase()) ||
-          ch.description.toLowerCase().includes(query.toLowerCase())
-      )
-    : channels;
+    ? (channels || []).filter((ch) => {
+        const q = query.toLowerCase().trim();
+        return (
+          (ch?.title || '').toLowerCase().includes(q) ||
+          (ch?.description || '').toLowerCase().includes(q)
+        );
+      })
+    : (channels || []);
 
   const getChannelBlocks = (channelId) => blocks.filter((b) => b.channelId === channelId);
 

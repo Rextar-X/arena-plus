@@ -144,11 +144,12 @@ export default function Explore() {
 
   const filtered = SAMPLE_EXPLORE_CHANNELS.filter((ch) => {
     const matchesCategory = activeCategory === 'All' || ch.category === activeCategory;
+    const q = searchQuery.toLowerCase().trim();
     const matchesSearch =
-      !searchQuery.trim() ||
-      ch.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      ch.description.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      ch.author.toLowerCase().includes(searchQuery.toLowerCase());
+      !q ||
+      (ch?.title || '').toLowerCase().includes(q) ||
+      (ch?.description || '').toLowerCase().includes(q) ||
+      (ch?.author || '').toLowerCase().includes(q);
     return matchesCategory && matchesSearch;
   });
 

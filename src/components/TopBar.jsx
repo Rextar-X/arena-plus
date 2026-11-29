@@ -16,20 +16,34 @@ export default function TopBar({ onNavigate, onCreateChannel }) {
   const ref = useRef();
 
   useEffect(() => {
-    if (query.trim().length > 1) {
-      const q = query.toLowerCase();
-      const baseResults = search(query);
+    if (query && query.trim().length > 1) {
+      const q = query.toLowerCase().trim();
+      try {
+        const baseResults = search(query) || { channels: [], blocks: [] };
 
-      // Also search research projects and notes
-      const matchedProjects = projects.filter(
-        (p) => p.title.toLowerCase().includes(q) || (p.description || '').toLowerCase().includes(q)
-      );
-      const matchedNotes = notes.filter(
-        (n) => (n.title || '').toLowerCase().includes(q) || (n.content || '').toLowerCase().includes(q)
-      );
+        // Also search research projects and notes safely
+        const matchedProjects = (projects || []).filter(
+          (p) =>
+            (p?.title || '').toLowerCase().includes(q) ||
+            (p?.description || '').toLowerCase().includes(q)
+        );
+        const matchedNotes = (notes || []).filter(
+          (n) =>
+            (n?.title || '').toLowerCase().includes(q) ||
+            (n?.content || '').toLowerCase().includes(q)
+        );
 
-      setResults({ ...baseResults, projects: matchedProjects, notes: matchedNotes });
-      setOpen(true);
+        setResults({
+          channels: baseResults.channels || [],
+          blocks: baseResults.blocks || [],
+          projects: matchedProjects,
+          notes: matchedNotes,
+        });
+        setOpen(true);
+      } catch (err) {
+        console.error('Search error:', err);
+        setResults({ channels: [], blocks: [], projects: [], notes: [] });
+      }
     } else {
       setResults(null);
       setOpen(false);
@@ -43,15 +57,17 @@ export default function TopBar({ onNavigate, onCreateChannel }) {
   }, []);
 
   const getChannelTitle = (channelId) => {
-    const ch = channels.find((c) => c.id === channelId);
-    return ch ? ch.title : 'Unknown';
+    const ch = (channels || []).find((c) => c.id === channelId);
+    return ch ? ch.title : 'General';
   };
 
-  const hasResults = results && (
-    results.channels.length > 0 ||
-    results.blocks.length > 0 ||
-    results.projects?.length > 0 ||
-    results.notes?.length > 0
+  const hasResults = Boolean(
+    results && (
+      (results.channels && results.channels.length > 0) ||
+      (results.blocks && results.blocks.length > 0) ||
+      (results.projects && results.projects.length > 0) ||
+      (results.notes && results.notes.length > 0)
+    )
   );
 
   return (
@@ -82,7 +98,7 @@ export default function TopBar({ onNavigate, onCreateChannel }) {
               <p className="px-4 py-6 text-sm text-gray-400 text-center">No results for "{query}"</p>
             ) : (
               <>
-                {results.channels.length > 0 && (
+                {results?.channels?.length > 0 && (
                   <div>
                     <p className="px-4 pt-3 pb-1 text-xs font-semibold text-[#bef264] uppercase tracking-wider flex items-center gap-1.5">
                       <Layers size={10} /> Channels
@@ -105,7 +121,7 @@ export default function TopBar({ onNavigate, onCreateChannel }) {
                   </div>
                 )}
 
-                {results.blocks.length > 0 && (
+                {results?.blocks?.length > 0 && (
                   <div className="border-t border-[#1a1d24]">
                     <p className="px-4 pt-3 pb-1 text-xs font-semibold text-[#bef264] uppercase tracking-wider flex items-center gap-1.5">
                       <FileText size={10} /> Blocks
@@ -132,7 +148,7 @@ export default function TopBar({ onNavigate, onCreateChannel }) {
                   </div>
                 )}
 
-                {results.projects?.length > 0 && (
+                {results?.projects?.length > 0 && (
                   <div className="border-t border-[#1a1d24]">
                     <p className="px-4 pt-3 pb-1 text-xs font-semibold text-[#bef264] uppercase tracking-wider flex items-center gap-1.5">
                       <BookOpen size={10} /> Research Projects
@@ -152,13 +168,13 @@ export default function TopBar({ onNavigate, onCreateChannel }) {
                   </div>
                 )}
 
-                {results.notes?.length > 0 && (
+                {results?.notes?.length > 0 && (
                   <div className="border-t border-[#1a1d24]">
                     <p className="px-4 pt-3 pb-1 text-xs font-semibold text-[#bef264] uppercase tracking-wider">
                       Research Notes
                     </p>
                     {results.notes.slice(0, 3).map((note) => {
-                      const proj = projects.find((p) => p.id === note.projectId);
+                      const proj = (projects || []).find((p) => p.id === note.projectId);
                       return (
                         <button
                           key={note.id}
