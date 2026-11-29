@@ -16,10 +16,16 @@ import HeroLanding from './components/HeroLanding';
 import AnimatedHeroLanding from './components/AnimatedHeroLanding';
 
 export default function App() {
-  // Hero page is the primary main page; always land on Hero page on refresh
-  const [page, setPage] = useState('landing');
-  const [activeChannelId, setActiveChannelId] = useState(null);
-  const [activeProjectId, setActiveProjectId] = useState(null);
+  // Preserve current page across refreshes: always stay on the exact page you are currently on
+  const [page, setPage] = useState(() => {
+    return sessionStorage.getItem('arena_plus_current_page') || 'landing';
+  });
+  const [activeChannelId, setActiveChannelId] = useState(() => {
+    return sessionStorage.getItem('arena_plus_channel_id') || null;
+  });
+  const [activeProjectId, setActiveProjectId] = useState(() => {
+    return sessionStorage.getItem('arena_plus_project_id') || null;
+  });
   const [showCreateChannel, setShowCreateChannel] = useState(false);
   const [showHero, setShowHero] = useState(false);
 
@@ -28,43 +34,76 @@ export default function App() {
   const seedSampleData = useStore((s) => s.seedSampleData);
   const createChannel = useStore((s) => s.createChannel);
 
+  // Sync navigation state to sessionStorage so refresh always preserves current location
+  useEffect(() => {
+    if (page) {
+      sessionStorage.setItem('arena_plus_current_page', page);
+    }
+  }, [page]);
+
+  useEffect(() => {
+    if (activeChannelId) {
+      sessionStorage.setItem('arena_plus_channel_id', activeChannelId);
+    } else {
+      sessionStorage.removeItem('arena_plus_channel_id');
+    }
+  }, [activeChannelId]);
+
+  useEffect(() => {
+    if (activeProjectId) {
+      sessionStorage.setItem('arena_plus_project_id', activeProjectId);
+    } else {
+      sessionStorage.removeItem('arena_plus_project_id');
+    }
+  }, [activeProjectId]);
+
   // Seed sample data on first visit
   useEffect(() => {
     seedSampleData();
   }, [seedSampleData]);
 
   const handleEnterFromLanding = (targetPage = 'dashboard') => {
+    setActiveChannelId(null);
+    setActiveProjectId(null);
     setPage(targetPage);
   };
 
   const handleNavigate = (target, id) => {
     if (target === 'landing') {
+      setActiveChannelId(null);
+      setActiveProjectId(null);
       setPage('landing');
       return;
     }
 
     if (target === 'channel' && id) {
       setActiveChannelId(id);
+      setActiveProjectId(null);
       setPage('channel');
     } else if (target === 'project' && id) {
       setActiveProjectId(id);
+      setActiveChannelId(null);
       setPage('project');
     } else {
-      setPage(target);
       setActiveChannelId(null);
       setActiveProjectId(null);
+      setPage(target);
     }
   };
 
   const handleCreateChannel = (data) => {
     const ch = createChannel(data);
     setActiveChannelId(ch.id);
+    setActiveProjectId(null);
     setPage('channel');
   };
 
   const handleClearData = () => {
     localStorage.removeItem('arena-plus-storage');
     localStorage.removeItem('arena-plus-research');
+    sessionStorage.removeItem('arena_plus_current_page');
+    sessionStorage.removeItem('arena_plus_channel_id');
+    sessionStorage.removeItem('arena_plus_project_id');
     sessionStorage.removeItem('arena_plus_hero_seen');
     window.location.reload();
   };
