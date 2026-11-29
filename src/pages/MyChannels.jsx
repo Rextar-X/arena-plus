@@ -1,0 +1,69 @@
+// src/pages/MyChannels.jsx
+import { useState } from 'react';
+import { Plus, Search, Layers } from 'lucide-react';
+import ChannelCard from '../components/ChannelCard';
+
+export default function MyChannels({ channels, blocks, onNavigate, onCreateChannel }) {
+  const [query, setQuery] = useState('');
+
+  const filtered = query
+    ? channels.filter(
+        (ch) =>
+          ch.title.toLowerCase().includes(query.toLowerCase()) ||
+          ch.description.toLowerCase().includes(query.toLowerCase())
+      )
+    : channels;
+
+  const getChannelBlocks = (channelId) => blocks.filter((b) => b.channelId === channelId);
+
+  return (
+    <div className="max-w-5xl mx-auto px-6 py-8">
+      <div className="flex items-center justify-between mb-6">
+        <div>
+          <h1 className="text-xl font-semibold text-charcoal-900">My Channels</h1>
+          <p className="text-sm text-gray-500 mt-0.5">{channels.length} channel{channels.length !== 1 ? 's' : ''}</p>
+        </div>
+        <button onClick={onCreateChannel} className="btn-primary flex items-center gap-1.5">
+          <Plus size={14} /> New Channel
+        </button>
+      </div>
+
+      {/* Search */}
+      {channels.length > 0 && (
+        <div className="relative mb-6 max-w-sm">
+          <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" />
+          <input
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            placeholder="Filter channels…"
+            className="input-field pl-9"
+          />
+        </div>
+      )}
+
+      {/* Grid */}
+      {filtered.length === 0 ? (
+        channels.length === 0 ? (
+          <div className="text-center py-20 border border-dashed border-gray-200 rounded-sm">
+            <Layers size={36} className="mx-auto text-gray-300 mb-3" />
+            <p className="text-gray-500 text-sm mb-4">No channels yet. Create your first one!</p>
+            <button onClick={onCreateChannel} className="btn-primary">Create Channel</button>
+          </div>
+        ) : (
+          <p className="text-gray-400 text-sm py-8 text-center">No channels match "{query}"</p>
+        )
+      ) : (
+        <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
+          {filtered.map((ch) => (
+            <ChannelCard
+              key={ch.id}
+              channel={ch}
+              blocks={getChannelBlocks(ch.id)}
+              onClick={() => onNavigate('channel', ch.id)}
+            />
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}
