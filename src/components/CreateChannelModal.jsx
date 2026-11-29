@@ -3,8 +3,8 @@ import { useState } from 'react';
 import Modal from './Modal';
 
 const CHANNEL_COLORS = [
-  '#E8F4FD', '#FDF2E9', '#F0FDF4', '#FFF7ED',
-  '#F3E8FF', '#FFF1F2', '#F0F9FF', '#FAFAF9',
+  '#152815', '#162232', '#26182e', '#2e2014',
+  '#122828', '#1a1f2c', '#281818', '#1c2418',
 ];
 
 export default function CreateChannelModal({ onClose, onCreate }) {
@@ -25,40 +25,40 @@ export default function CreateChannelModal({ onClose, onCreate }) {
     <Modal title="Create New Channel" onClose={onClose}>
       <form onSubmit={handleSubmit} className="space-y-4">
         <div>
-          <label className="block text-xs font-medium text-gray-600 mb-1">Channel Title *</label>
+          <label className="block text-xs font-semibold text-[#bef264] mb-1">Channel Title *</label>
           <input
             autoFocus
             value={title}
             onChange={(e) => { setTitle(e.target.value); setError(''); }}
-            placeholder="e.g. Design Research"
+            placeholder="e.g. Generative Design Systems"
             className="input-field"
             maxLength={80}
           />
-          {error && <p className="mt-1 text-xs text-red-500">{error}</p>}
+          {error && <p className="mt-1 text-xs text-red-400">{error}</p>}
         </div>
 
         <div>
-          <label className="block text-xs font-medium text-gray-600 mb-1">Description</label>
+          <label className="block text-xs font-semibold text-[#bef264] mb-1">Description</label>
           <textarea
             value={description}
             onChange={(e) => setDescription(e.target.value)}
-            placeholder="What's this channel about?"
+            placeholder="What is this channel about?"
             className="textarea-field"
             rows={3}
             maxLength={280}
           />
-          <p className="mt-1 text-xs text-gray-400 text-right">{description.length}/280</p>
+          <p className="mt-1 text-xs text-gray-500 text-right">{description.length}/280</p>
         </div>
 
         <div>
-          <label className="block text-xs font-medium text-gray-600 mb-2">Channel Color</label>
+          <label className="block text-xs font-semibold text-[#bef264] mb-2">Channel Palette</label>
           <div className="flex gap-2 flex-wrap">
             {CHANNEL_COLORS.map((c) => (
               <button
                 key={c}
                 type="button"
                 onClick={() => setColor(c)}
-                className={`w-7 h-7 rounded-sm border-2 transition-all ${color === c ? 'border-charcoal-900 scale-110' : 'border-transparent hover:border-gray-300'}`}
+                className={`w-7 h-7 rounded-sm border-2 transition-all ${color === c ? 'border-[#a3e635] scale-110 shadow-[0_0_10px_rgba(163,230,53,0.4)]' : 'border-[#222732] hover:border-gray-500'}`}
                 style={{ backgroundColor: c }}
               />
             ))}

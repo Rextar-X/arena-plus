@@ -12,8 +12,8 @@ import ResearchInboxModal from '../components/ResearchInboxModal';
 import { formatRelativeTime } from '../utils/helpers';
 
 const PROJECT_COLORS = [
-  '#E8F4FD', '#FDF2E9', '#F0FDF4', '#FFF7ED',
-  '#F3E8FF', '#FFF1F2', '#F0F9FF', '#FAFAF9',
+  '#152815', '#162232', '#26182e', '#2e2014',
+  '#122828', '#1a1f2c', '#281818', '#1c2418',
 ];
 
 function CreateProjectModal({ onClose, onCreate }) {
@@ -138,21 +138,21 @@ function ProjectCard({ project, stats, nextTask, onOpen, onEdit, onDuplicate, on
   const [showMenu, setShowMenu] = useState(false);
 
   const statusColors = {
-    active: 'bg-green-50 text-green-700 border-green-200',
-    paused: 'bg-amber-50 text-amber-700 border-amber-200',
-    completed: 'bg-blue-50 text-blue-700 border-blue-200',
-    archived: 'bg-gray-100 text-gray-600 border-gray-300',
+    active: 'bg-lime-950/40 text-[#a3e635] border-lime-500/30',
+    paused: 'bg-amber-950/40 text-amber-400 border-amber-500/30',
+    completed: 'bg-emerald-950/40 text-emerald-400 border-emerald-500/30',
+    archived: 'bg-[#181b22] text-gray-400 border-[#222732]',
   };
 
   return (
-    <div className="card group relative flex flex-col hover:border-gray-300 transition-all">
+    <div className="card group relative flex flex-col hover:border-[#a3e635]/50 transition-all bg-[#0e1014] border-[#1c2028]">
       {/* Cover */}
       <div
         className="h-20 rounded-t-sm flex items-end px-4 pb-3"
-        style={{ backgroundColor: project.coverColor || '#faf8f3' }}
+        style={{ backgroundColor: project.coverColor || '#14171d' }}
       >
         <div className="flex items-center justify-between w-full">
-          <span className={`text-xs font-medium px-2 py-0.5 rounded-full border capitalize ${
+          <span className={`text-xs font-semibold px-2 py-0.5 rounded-full border capitalize ${
             statusColors[project.status] || statusColors.active
           }`}>
             {project.status || 'active'}
@@ -160,7 +160,7 @@ function ProjectCard({ project, stats, nextTask, onOpen, onEdit, onDuplicate, on
           <div className="relative">
             <button
               onClick={(e) => { e.stopPropagation(); setShowMenu(!showMenu); }}
-              className="p-1 rounded-sm bg-white/80 hover:bg-white text-gray-600 shadow-sm transition-all"
+              className="p-1 rounded-sm bg-[#0e1014]/90 hover:bg-[#151820] text-gray-400 hover:text-[#a3e635] shadow-sm transition-all"
               title="Project actions"
             >
               ···
@@ -168,29 +168,29 @@ function ProjectCard({ project, stats, nextTask, onOpen, onEdit, onDuplicate, on
             {showMenu && (
               <>
                 <div className="fixed inset-0 z-10" onClick={() => setShowMenu(false)} />
-                <div className="absolute right-0 top-full mt-1 bg-white border border-gray-200 rounded-sm shadow-xl z-20 w-44 py-1 text-sm">
+                <div className="absolute right-0 top-full mt-1 bg-[#0e1014] border border-[#222732] rounded-sm shadow-2xl z-20 w-44 py-1 text-sm text-[#f3f4f6]">
                   <button
                     onClick={() => { onEdit(); setShowMenu(false); }}
-                    className="w-full px-3 py-2 text-left hover:bg-cream-100 flex items-center gap-2 text-gray-700"
+                    className="w-full px-3 py-2 text-left hover:bg-[#151820] flex items-center gap-2 text-gray-300 hover:text-[#a3e635]"
                   >
                     <Edit3 size={13} /> Edit Details
                   </button>
                   <button
                     onClick={() => { onDuplicate(); setShowMenu(false); }}
-                    className="w-full px-3 py-2 text-left hover:bg-cream-100 flex items-center gap-2 text-gray-700"
+                    className="w-full px-3 py-2 text-left hover:bg-[#151820] flex items-center gap-2 text-gray-300 hover:text-[#a3e635]"
                   >
                     <Copy size={13} /> Duplicate Project
                   </button>
                   <button
                     onClick={() => { onArchive(); setShowMenu(false); }}
-                    className="w-full px-3 py-2 text-left hover:bg-cream-100 flex items-center gap-2 text-gray-700"
+                    className="w-full px-3 py-2 text-left hover:bg-[#151820] flex items-center gap-2 text-gray-300 hover:text-[#a3e635]"
                   >
                     <Archive size={13} /> Archive Project
                   </button>
-                  <div className="border-t border-gray-100 my-1" />
+                  <div className="border-t border-[#1a1d24] my-1" />
                   <button
                     onClick={() => { onDelete(); setShowMenu(false); }}
-                    className="w-full px-3 py-2 text-left hover:bg-red-50 text-red-600 flex items-center gap-2"
+                    className="w-full px-3 py-2 text-left hover:bg-red-950/40 text-red-400 flex items-center gap-2"
                   >
                     <Trash2 size={13} /> Delete Project
                   </button>
@@ -316,19 +316,19 @@ export default function ResearchStudio({ onOpenProject }) {
   return (
     <div className="max-w-5xl mx-auto px-6 py-8 space-y-9">
       {/* ── Page Header ── */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-gray-200 pb-6">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#1a1d24] pb-6">
         <div className="flex items-start gap-3">
-          <div className="w-10 h-10 bg-charcoal-900 rounded-sm flex items-center justify-center shrink-0 shadow-sm">
-            <BookOpen size={18} className="text-white" />
+          <div className="w-10 h-10 bg-[#a3e635] rounded-sm flex items-center justify-center shrink-0 shadow-[0_0_15px_rgba(163,230,53,0.35)]">
+            <BookOpen size={18} className="text-[#08090a]" />
           </div>
           <div>
             <div className="flex items-center gap-2">
-              <h1 className="text-2xl font-semibold text-charcoal-900">Research Studio</h1>
-              <span className="text-[11px] font-semibold tracking-wider uppercase px-2 py-0.5 rounded-full bg-cream-200 text-charcoal-900">
+              <h1 className="text-2xl font-bold text-[#a3e635] tracking-tight">Research Studio</h1>
+              <span className="text-[11px] font-bold tracking-wider uppercase px-2 py-0.5 rounded-full bg-lime-950/40 text-[#a3e635] border border-lime-500/30">
                 PRO
               </span>
             </div>
-            <p className="text-sm text-gray-500 mt-0.5">
+            <p className="text-sm text-gray-400 mt-0.5">
               From collecting information to mastering a subject.
             </p>
           </div>
@@ -336,19 +336,19 @@ export default function ResearchStudio({ onOpenProject }) {
         <div className="flex items-center gap-2">
           <button
             onClick={() => setShowInbox(true)}
-            className="btn-secondary flex items-center gap-1.5 shadow-sm text-sm"
+            className="btn-secondary flex items-center gap-1.5 text-sm"
           >
             <Inbox size={15} />
             <span>Research Inbox</span>
             {inbox.length > 0 && (
-              <span className="text-[10px] font-bold px-1.5 py-0.2 bg-charcoal-900 text-white rounded-full">
+              <span className="text-[10px] font-bold px-1.5 py-0.2 bg-[#a3e635] text-[#08090a] rounded-full">
                 {inbox.length}
               </span>
             )}
           </button>
           <button
             onClick={() => setShowCreate(true)}
-            className="btn-primary flex items-center gap-1.5 shadow-sm text-sm"
+            className="btn-primary flex items-center gap-1.5 shadow-[0_0_15px_rgba(163,230,53,0.3)] text-sm"
           >
             <Plus size={15} /> New Project
           </button>
@@ -358,8 +358,8 @@ export default function ResearchStudio({ onOpenProject }) {
       {/* ── Section 1: Research Overview (Actual user data) ── */}
       <section>
         <div className="flex items-center justify-between mb-3">
-          <h2 className="text-xs font-semibold text-gray-500 uppercase tracking-wider">Research Overview</h2>
-          <span className="text-xs text-gray-400">Grounded across all projects</span>
+          <h2 className="text-xs font-bold text-[#bef264] uppercase tracking-wider">Research Overview</h2>
+          <span className="text-xs text-gray-500 font-mono">Grounded across all projects</span>
         </div>
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
           {[
@@ -373,12 +373,12 @@ export default function ResearchStudio({ onOpenProject }) {
             <div
               key={label}
               className={`p-3.5 rounded-sm border ${
-                alert ? 'bg-amber-50/70 border-amber-200' : 'bg-white border-gray-200'
+                alert ? 'bg-amber-950/30 border-amber-500/30' : 'bg-[#0e1014] border-[#1c2028]'
               }`}
             >
-              <p className="text-2xl font-bold text-charcoal-900 leading-none">{value}</p>
-              <p className="text-xs font-medium text-gray-700 mt-2">{label}</p>
-              <p className={`text-[11px] mt-0.5 ${alert ? 'text-amber-800' : 'text-gray-400'}`}>{sub}</p>
+              <p className="text-2xl font-bold text-[#a3e635] leading-none">{value}</p>
+              <p className="text-xs font-semibold text-[#f3f4f6] mt-2">{label}</p>
+              <p className={`text-[11px] mt-0.5 ${alert ? 'text-amber-400' : 'text-gray-400'}`}>{sub}</p>
             </div>
           ))}
         </div>
@@ -389,12 +389,12 @@ export default function ResearchStudio({ onOpenProject }) {
         {/* Continue Researching (2 cols) */}
         <section className="lg:col-span-2">
           <div className="flex items-center justify-between mb-3">
-            <h2 className="text-xs font-semibold text-gray-500 uppercase tracking-wider">Continue Researching</h2>
-            <span className="text-xs text-gray-400">Recently active</span>
+            <h2 className="text-xs font-bold text-[#bef264] uppercase tracking-wider">Continue Researching</h2>
+            <span className="text-xs text-gray-500 font-mono">Recently active</span>
           </div>
 
           {activeProjects.length === 0 ? (
-            <div className="bg-white border border-gray-200 rounded-sm p-6 text-center text-sm text-gray-400">
+            <div className="bg-[#0e1014] border border-[#1c2028] rounded-sm p-6 text-center text-sm text-gray-400">
               No active research projects. Click "New Project" to start one.
             </div>
           ) : (
@@ -404,36 +404,36 @@ export default function ResearchStudio({ onOpenProject }) {
                 return (
                   <div
                     key={p.id}
-                    className="border border-gray-200 rounded-sm p-4 bg-white hover:border-gray-300 transition-all flex flex-col justify-between"
+                    className="border border-[#1c2028] rounded-sm p-4 bg-[#0e1014] hover:border-[#a3e635]/50 transition-all flex flex-col justify-between"
                   >
                     <div>
                       <div className="flex items-center justify-between mb-2">
-                        <span className="text-[11px] font-medium px-2 py-0.5 rounded-full bg-green-50 text-green-700 border border-green-200">
+                        <span className="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-lime-950/40 text-[#a3e635] border border-lime-500/30">
                           {p.status || 'Active'}
                         </span>
                         <span className="text-[11px] text-gray-400">
                           {formatRelativeTime(p.updatedAt)}
                         </span>
                       </div>
-                      <h3 className="text-sm font-semibold text-charcoal-900 leading-snug">{p.title}</h3>
-                      <p className="text-xs text-gray-500 mt-1 line-clamp-2 leading-relaxed">
+                      <h3 className="text-sm font-semibold text-[#f3f4f6] leading-snug">{p.title}</h3>
+                      <p className="text-xs text-gray-400 mt-1 line-clamp-2 leading-relaxed">
                         {p.description || 'No description provided.'}
                       </p>
                     </div>
 
-                    <div className="mt-4 pt-3 border-t border-gray-100">
-                      <div className="flex items-center justify-between text-xs text-gray-600 mb-2">
+                    <div className="mt-4 pt-3 border-t border-[#181b22]">
+                      <div className="flex items-center justify-between text-xs text-gray-400 mb-2">
                         <span>{pStats.sourceCount} sources</span>
                         <span>{pStats.noteCount} notes</span>
-                        <span className="text-green-700 font-medium">{pStats.mastered} cards mastered</span>
+                        <span className="text-[#bef264] font-medium">{pStats.mastered} cards mastered</span>
                       </div>
                       <div className="flex items-center justify-between mb-3">
                         <span className="text-[11px] text-gray-400">Progress</span>
-                        <span className="text-[11px] font-semibold text-charcoal-900">{pStats.milestoneProgress}%</span>
+                        <span className="text-[11px] font-bold text-[#a3e635]">{pStats.milestoneProgress}%</span>
                       </div>
-                      <div className="h-1.5 bg-gray-100 rounded-full overflow-hidden mb-3">
+                      <div className="h-1.5 bg-[#181b22] rounded-full overflow-hidden mb-3">
                         <div
-                          className="h-full bg-charcoal-900 rounded-full transition-all"
+                          className="h-full bg-[#a3e635] rounded-full transition-all shadow-[0_0_8px_rgba(163,230,53,0.5)]"
                           style={{ width: `${pStats.milestoneProgress}%` }}
                         />
                       </div>
@@ -454,29 +454,29 @@ export default function ResearchStudio({ onOpenProject }) {
         {/* Weekly Research Summary (1 col) */}
         <section>
           <div className="flex items-center justify-between mb-3">
-            <h2 className="text-xs font-semibold text-gray-500 uppercase tracking-wider">Weekly Summary</h2>
-            <span className="text-xs text-gray-400">Last 7 days</span>
+            <h2 className="text-xs font-bold text-[#bef264] uppercase tracking-wider">Weekly Summary</h2>
+            <span className="text-xs text-gray-500 font-mono">Last 7 days</span>
           </div>
-          <div className="bg-white border border-gray-200 rounded-sm p-4 space-y-3">
-            <div className="flex items-center justify-between py-1 border-b border-gray-100 text-sm">
-              <span className="text-gray-600">Sources collected</span>
-              <span className="font-semibold text-charcoal-900">{globalStats.sourcesThisWeek}</span>
+          <div className="bg-[#0e1014] border border-[#1c2028] rounded-sm p-4 space-y-3">
+            <div className="flex items-center justify-between py-1 border-b border-[#181b22] text-sm">
+              <span className="text-gray-400">Sources collected</span>
+              <span className="font-bold text-[#a3e635]">{globalStats.sourcesThisWeek}</span>
             </div>
-            <div className="flex items-center justify-between py-1 border-b border-gray-100 text-sm">
-              <span className="text-gray-600">Notes synthesized</span>
-              <span className="font-semibold text-charcoal-900">{globalStats.notesThisWeek}</span>
+            <div className="flex items-center justify-between py-1 border-b border-[#181b22] text-sm">
+              <span className="text-gray-400">Notes synthesized</span>
+              <span className="font-bold text-[#a3e635]">{globalStats.notesThisWeek}</span>
             </div>
-            <div className="flex items-center justify-between py-1 border-b border-gray-100 text-sm">
-              <span className="text-gray-600">Flashcards reviewed</span>
-              <span className="font-semibold text-charcoal-900">{globalStats.flashcardsReviewedThisWeek}</span>
+            <div className="flex items-center justify-between py-1 border-b border-[#181b22] text-sm">
+              <span className="text-gray-400">Flashcards reviewed</span>
+              <span className="font-bold text-[#a3e635]">{globalStats.flashcardsReviewedThisWeek}</span>
             </div>
-            <div className="flex items-center justify-between py-1 border-b border-gray-100 text-sm">
-              <span className="text-gray-600">Milestones hit</span>
-              <span className="font-semibold text-charcoal-900">{globalStats.milestonesCompletedThisWeek}</span>
+            <div className="flex items-center justify-between py-1 border-b border-[#181b22] text-sm">
+              <span className="text-gray-400">Milestones hit</span>
+              <span className="font-bold text-[#a3e635]">{globalStats.milestonesCompletedThisWeek}</span>
             </div>
             <div className="flex items-center justify-between py-1 text-sm">
-              <span className="text-gray-600">Active projects</span>
-              <span className="font-semibold text-charcoal-900">{globalStats.activeProjects}</span>
+              <span className="text-gray-400">Active projects</span>
+              <span className="font-bold text-[#a3e635]">{globalStats.activeProjects}</span>
             </div>
           </div>
         </section>
@@ -488,15 +488,15 @@ export default function ResearchStudio({ onOpenProject }) {
         <section>
           <div className="flex items-center justify-between mb-3">
             <div className="flex items-center gap-2">
-              <h2 className="text-xs font-semibold text-gray-500 uppercase tracking-wider">Suggested Next Actions</h2>
-              <CheckSquare size={13} className="text-charcoal-900" />
+              <h2 className="text-xs font-bold text-[#bef264] uppercase tracking-wider">Suggested Next Actions</h2>
+              <CheckSquare size={13} className="text-[#a3e635]" />
             </div>
-            <span className="text-xs text-gray-400">Pending tasks</span>
+            <span className="text-xs text-gray-500 font-mono">Pending tasks</span>
           </div>
 
-          <div className="bg-white border border-gray-200 rounded-sm divide-y divide-gray-100">
+          <div className="bg-[#0e1014] border border-[#1c2028] rounded-sm divide-y divide-[#181b22]">
             {nextActions.length === 0 ? (
-              <p className="text-xs text-gray-400 p-6 text-center">
+              <p className="text-xs text-gray-500 p-6 text-center">
                 All clear! No pending tasks or urgent study actions.
               </p>
             ) : (
@@ -504,24 +504,24 @@ export default function ResearchStudio({ onOpenProject }) {
                 <div
                   key={action.id}
                   onClick={() => onOpenProject(action.projectId)}
-                  className="p-3.5 hover:bg-cream-50 transition-colors flex items-start gap-3 cursor-pointer group"
+                  className="p-3.5 hover:bg-[#151820] transition-colors flex items-start gap-3 cursor-pointer group"
                 >
                   <span
-                    className={`mt-0.5 text-[10px] px-1.5 py-0.5 font-medium rounded-sm border shrink-0 ${
+                    className={`mt-0.5 text-[10px] px-1.5 py-0.5 font-bold rounded-sm border shrink-0 ${
                       action.urgency === 'High'
-                        ? 'bg-red-50 text-red-700 border-red-200'
-                        : 'bg-cream-200 text-gray-700 border-gray-200'
+                        ? 'bg-red-950/40 text-red-400 border-red-500/30'
+                        : 'bg-lime-950/40 text-[#a3e635] border-lime-500/30'
                     }`}
                   >
                     {action.urgency}
                   </span>
                   <div className="flex-1 min-w-0">
-                    <p className="text-xs font-semibold text-charcoal-900 leading-snug group-hover:underline">
+                    <p className="text-xs font-semibold text-[#f3f4f6] leading-snug group-hover:text-[#a3e635] transition-colors">
                       {action.title}
                     </p>
-                    <p className="text-[11px] text-gray-400 mt-0.5">in {action.projectName}</p>
+                    <p className="text-[11px] text-gray-500 mt-0.5 font-mono">in {action.projectName}</p>
                   </div>
-                  <ChevronRight size={14} className="text-gray-300 group-hover:text-charcoal-900 mt-1 shrink-0 transition-colors" />
+                  <ChevronRight size={14} className="text-gray-600 group-hover:text-[#a3e635] mt-1 shrink-0 transition-colors" />
                 </div>
               ))
             )}
@@ -531,21 +531,21 @@ export default function ResearchStudio({ onOpenProject }) {
         {/* Recent Activity Feed */}
         <section>
           <div className="flex items-center justify-between mb-3">
-            <h2 className="text-xs font-semibold text-gray-500 uppercase tracking-wider">Recent Research Activity</h2>
-            <span className="text-xs text-gray-400">Chronological feed</span>
+            <h2 className="text-xs font-bold text-[#bef264] uppercase tracking-wider">Recent Research Activity</h2>
+            <span className="text-xs text-gray-500 font-mono">Chronological feed</span>
           </div>
 
-          <div className="bg-white border border-gray-200 rounded-sm divide-y divide-gray-100">
+          <div className="bg-[#0e1014] border border-[#1c2028] rounded-sm divide-y divide-[#181b22]">
             {recentActivities.length === 0 ? (
-              <p className="text-xs text-gray-400 p-6 text-center">No recent research activities logged yet.</p>
+              <p className="text-xs text-gray-500 p-6 text-center">No recent research activities logged yet.</p>
             ) : (
               recentActivities.map((act) => (
                 <div key={act.id} className="p-3.5 flex items-center justify-between gap-3 text-xs">
                   <div className="flex items-center gap-2.5 min-w-0">
-                    <div className="w-1.5 h-1.5 rounded-full bg-charcoal-900 shrink-0" />
-                    <p className="text-gray-800 font-medium truncate">{act.title}</p>
+                    <div className="w-1.5 h-1.5 rounded-full bg-[#a3e635] shrink-0 shadow-[0_0_6px_rgba(163,230,53,0.8)]" />
+                    <p className="text-gray-300 font-medium truncate">{act.title}</p>
                   </div>
-                  <span className="text-[11px] text-gray-400 shrink-0">
+                  <span className="text-[11px] text-gray-500 shrink-0 font-mono">
                     {formatRelativeTime(act.timestamp)}
                   </span>
                 </div>
@@ -559,12 +559,12 @@ export default function ResearchStudio({ onOpenProject }) {
       <section>
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
           <div>
-            <h2 className="text-xs font-semibold text-gray-500 uppercase tracking-wider">Research Projects</h2>
+            <h2 className="text-xs font-bold text-[#bef264] uppercase tracking-wider">Research Projects</h2>
             <p className="text-xs text-gray-400 mt-0.5">Explore your workspaces and active investigations</p>
           </div>
 
           {/* Status Filter Tabs */}
-          <div className="flex items-center gap-1 bg-cream-200/70 p-1 rounded-sm border border-gray-200 text-xs">
+          <div className="flex items-center gap-1 bg-[#0e1014] p-1 rounded-sm border border-[#1c2028] text-xs">
             {[
               { id: 'all', label: 'All Projects' },
               { id: 'active', label: 'Active' },
@@ -576,8 +576,8 @@ export default function ResearchStudio({ onOpenProject }) {
                 onClick={() => setStatusFilter(id)}
                 className={`px-3 py-1 rounded-sm transition-all ${
                   statusFilter === id
-                    ? 'bg-white text-charcoal-900 font-medium shadow-xs'
-                    : 'text-gray-500 hover:text-charcoal-900'
+                    ? 'bg-[#a3e635] text-[#08090a] font-bold shadow-[0_0_12px_rgba(163,230,53,0.35)]'
+                    : 'text-gray-400 hover:text-[#a3e635]'
                 }`}
               >
                 {label}
@@ -587,10 +587,10 @@ export default function ResearchStudio({ onOpenProject }) {
         </div>
 
         {filteredProjects.length === 0 ? (
-          <div className="text-center py-16 border border-dashed border-gray-200 rounded-sm bg-white">
-            <Target size={32} className="mx-auto text-gray-300 mb-2" />
-            <p className="text-sm font-medium text-gray-600">No {statusFilter !== 'all' ? statusFilter : ''} projects found.</p>
-            <p className="text-xs text-gray-400 mt-1 mb-4">Create a new research workspace to start synthesizing knowledge.</p>
+          <div className="text-center py-16 border border-dashed border-[#1c2028] rounded-sm bg-[#0e1014]">
+            <Target size={32} className="mx-auto text-gray-600 mb-2" />
+            <p className="text-sm font-semibold text-gray-300">No {statusFilter !== 'all' ? statusFilter : ''} projects found.</p>
+            <p className="text-xs text-gray-500 mt-1 mb-4">Create a new research workspace to start synthesizing knowledge.</p>
             <button onClick={() => setShowCreate(true)} className="btn-primary text-xs">
               <Plus size={13} className="inline mr-1" /> New Project
             </button>

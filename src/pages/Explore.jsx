@@ -155,14 +155,14 @@ export default function Explore() {
   return (
     <div className="max-w-5xl mx-auto px-6 py-8">
       <div className="mb-7">
-        <h1 className="text-xl font-semibold text-charcoal-900">Explore</h1>
-        <p className="text-sm text-gray-500 mt-0.5">Discover channels from the community</p>
+        <h1 className="text-2xl font-bold text-[#a3e635] tracking-tight">Explore</h1>
+        <p className="text-sm text-gray-400 mt-0.5">Discover curated research and creative channels</p>
       </div>
 
       {/* Search + category filter */}
       <div className="mb-6 space-y-3">
         <div className="relative max-w-sm">
-          <Search size={13} className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" />
+          <Search size={13} className="absolute left-3 top-1/2 -translate-y-1/2 text-[#a3e635]" />
           <input
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
@@ -172,7 +172,7 @@ export default function Explore() {
           {searchQuery && (
             <button
               onClick={() => setSearchQuery('')}
-              className="absolute right-2 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600"
+              className="absolute right-2 top-1/2 -translate-y-1/2 text-gray-400 hover:text-[#a3e635]"
             >
               <X size={13} />
             </button>
@@ -184,10 +184,10 @@ export default function Explore() {
             <button
               key={cat}
               onClick={() => setActiveCategory(cat)}
-              className={`px-3 py-1.5 text-xs rounded-full border transition-colors ${
+              className={`px-3 py-1.5 text-xs rounded-full border transition-all ${
                 activeCategory === cat
-                  ? 'bg-charcoal-900 text-white border-charcoal-900'
-                  : 'border-gray-200 text-gray-600 hover:border-gray-300 hover:bg-cream-100'
+                  ? 'bg-[#a3e635] text-[#08090a] font-bold border-[#a3e635] shadow-[0_0_12px_rgba(163,230,53,0.35)]'
+                  : 'border-[#1c2028] bg-[#0e1014] text-gray-400 hover:border-[#a3e635]/50 hover:text-[#a3e635]'
               }`}
             >
               {cat}

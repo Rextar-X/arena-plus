@@ -176,7 +176,7 @@ export default function App() {
   }
 
   return (
-    <div className="flex h-screen overflow-hidden bg-cream-100">
+    <div className="flex h-screen overflow-hidden bg-[#08090a] text-[#f3f4f6]">
       <Sidebar
         activePage={activeSidebarPage}
         onNavigate={handleNavigate}

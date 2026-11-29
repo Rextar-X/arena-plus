@@ -635,29 +635,29 @@ export default function AIBrain({ channels, blocks }) {
     <div className="max-w-5xl mx-auto px-6 py-6">
       {/* Header */}
       <div className="flex items-start gap-3 mb-5">
-        <div className="w-9 h-9 bg-charcoal-900 rounded-sm flex items-center justify-center shrink-0">
-          <Brain size={18} className="text-white" />
+        <div className="w-9 h-9 bg-[#a3e635] rounded-sm flex items-center justify-center shrink-0 shadow-[0_0_12px_rgba(163,230,53,0.35)]">
+          <Brain size={18} className="text-[#08090a]" />
         </div>
         <div>
-          <h1 className="text-xl font-semibold text-charcoal-900">AI Brain</h1>
-          <p className="text-sm text-gray-500">Understand, summarize, and explore your saved knowledge</p>
+          <h1 className="text-2xl font-bold text-[#a3e635] tracking-tight">AI Brain</h1>
+          <p className="text-sm text-gray-400">Understand, summarize, and explore your saved knowledge</p>
         </div>
-        <div className="ml-auto flex items-center gap-1.5 px-3 py-1.5 bg-amber-50 border border-amber-200 rounded-sm text-xs text-amber-700">
+        <div className="ml-auto flex items-center gap-1.5 px-3 py-1.5 bg-amber-950/40 border border-amber-500/30 rounded-sm text-xs text-amber-400">
           <AlertCircle size={12} />
           Using keyword analysis (no AI API configured)
         </div>
       </div>
 
       {/* Tabs - scrollable on mobile */}
-      <div className="flex border-b border-gray-200 mb-5 gap-0 overflow-x-auto">
+      <div className="flex border-b border-[#1c2028] mb-5 gap-0 overflow-x-auto">
         {TABS.map(({ id, label, icon: Icon }) => (
           <button
             key={id}
             onClick={() => setTab(id)}
             className={`flex items-center gap-1.5 pb-3 px-3 text-xs whitespace-nowrap border-b-2 transition-colors ${
               tab === id
-                ? 'border-charcoal-900 text-charcoal-900 font-medium'
-                : 'border-transparent text-gray-500 hover:text-gray-700'
+                ? 'border-[#a3e635] text-[#a3e635] font-bold'
+                : 'border-transparent text-gray-400 hover:text-[#a3e635]'
             }`}
           >
             <Icon size={12} /> {label}
@@ -674,7 +674,7 @@ export default function AIBrain({ channels, blocks }) {
               <select
                 value={selectedChannelId}
                 onChange={(e) => { setSelectedChannelId(e.target.value); setMessages([]); }}
-                className="appearance-none pl-3 pr-8 py-2 text-sm border border-gray-200 rounded-sm bg-white focus:outline-none focus:border-gray-400 cursor-pointer min-w-48"
+                className="appearance-none pl-3 pr-8 py-2 text-sm border border-[#222732] rounded-sm bg-[#0e1014] text-[#f3f4f6] focus:outline-none focus:border-[#a3e635] cursor-pointer min-w-48"
               >
                 <option value="all">All Channels ({blocks.length} blocks)</option>
                 {channels.map((ch) => (
@@ -694,7 +694,7 @@ export default function AIBrain({ channels, blocks }) {
                 {summaryLoading ? 'Summarizing…' : 'Summarize'}
               </button>
               {exampleQuestions.map((q) => (
-                <button key={q} onClick={() => setInput(q)} className="btn-ghost text-xs border border-gray-200 hidden sm:block">
+                <button key={q} onClick={() => setInput(q)} className="btn-ghost text-xs border border-[#1c2028] bg-[#0e1014] text-gray-300 hover:text-[#a3e635] hidden sm:block">
                   {q}
                 </button>
               ))}

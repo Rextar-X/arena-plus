@@ -13,9 +13,9 @@ export default function Modal({ title, children, onClose, maxWidth = 'max-w-lg' 
     <div className="modal-overlay" onClick={(e) => { if (e.target === e.currentTarget) onClose(); }}>
       <div className={`modal-box ${maxWidth}`}>
         {/* Header */}
-        <div className="flex items-center justify-between px-5 py-4 border-b border-gray-100">
-          <h2 className="text-sm font-semibold text-charcoal-900">{title}</h2>
-          <button onClick={onClose} className="p-1 rounded-sm hover:bg-cream-200 text-gray-400 hover:text-charcoal-900 transition-colors">
+        <div className="flex items-center justify-between px-5 py-4 border-b border-[#1f242c]">
+          <h2 className="text-sm font-bold text-[#a3e635] tracking-wide">{title}</h2>
+          <button onClick={onClose} className="p-1 rounded-sm hover:bg-[#151820] text-gray-400 hover:text-[#a3e635] transition-colors">
             <X size={16} />
           </button>
         </div>

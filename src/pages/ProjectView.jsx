@@ -237,8 +237,8 @@ export default function ProjectView({ projectId, onBack }) {
       {/* Toast Alert */}
       {toast && (
         <div
-          className={`fixed bottom-5 right-5 z-50 px-4 py-2.5 rounded-sm shadow-xl text-xs font-semibold tracking-wide transition-all ${
-            toast.type === 'success' ? 'bg-charcoal-900 text-white' : 'bg-gray-800 text-white'
+          className={`fixed bottom-5 right-5 z-50 px-4 py-2.5 rounded-sm shadow-2xl text-xs font-bold tracking-wide transition-all ${
+            toast.type === 'success' ? 'bg-[#a3e635] text-[#08090a] shadow-[0_0_20px_rgba(163,230,53,0.4)]' : 'bg-[#181b22] text-white border border-[#222732]'
           }`}
         >
           {toast.msg}
@@ -249,7 +249,7 @@ export default function ProjectView({ projectId, onBack }) {
       <div>
         <button
           onClick={onBack}
-          className="flex items-center gap-1.5 text-xs text-gray-500 hover:text-charcoal-900 transition-colors mb-3 font-medium"
+          className="flex items-center gap-1.5 text-xs text-gray-400 hover:text-[#a3e635] transition-colors mb-3 font-semibold"
         >
           <ArrowLeft size={13} /> Back to Research Studio
         </button>
@@ -257,15 +257,15 @@ export default function ProjectView({ projectId, onBack }) {
         <div className="flex items-center justify-between gap-4">
           <div className="flex items-center gap-3">
             <div
-              className="w-8 h-8 rounded-sm shrink-0 flex items-center justify-center border border-gray-200"
-              style={{ backgroundColor: project.coverColor || '#faf8f3' }}
+              className="w-8 h-8 rounded-sm shrink-0 flex items-center justify-center border border-[#1c2028]"
+              style={{ backgroundColor: project.coverColor || '#14171d' }}
             >
-              <BookOpen size={16} className="text-charcoal-900" />
+              <BookOpen size={16} className="text-[#a3e635]" />
             </div>
             <div>
-              <h1 className="text-lg font-bold text-charcoal-900 leading-tight">{project.title}</h1>
+              <h1 className="text-xl font-bold text-[#a3e635] leading-tight tracking-tight">{project.title}</h1>
               {project.description && (
-                <p className="text-xs text-gray-500 mt-0.5 line-clamp-1">{project.description}</p>
+                <p className="text-xs text-gray-400 mt-0.5 line-clamp-1">{project.description}</p>
               )}
             </div>
           </div>
@@ -277,7 +277,7 @@ export default function ProjectView({ projectId, onBack }) {
                 updateProject(project.id, { status: e.target.value });
                 showToast(`Status: ${e.target.value}`);
               }}
-              className="text-xs border border-gray-200 rounded-sm px-2.5 py-1.5 bg-white font-medium text-charcoal-900 focus:outline-none cursor-pointer"
+              className="text-xs border border-[#1c2028] rounded-sm px-2.5 py-1.5 bg-[#0e1014] font-medium text-[#f3f4f6] focus:outline-none focus:border-[#a3e635] cursor-pointer"
             >
               <option value="active">Active</option>
               <option value="paused">Paused</option>
@@ -289,7 +289,7 @@ export default function ProjectView({ projectId, onBack }) {
       </div>
 
       {/* ── 9 Tabs Navigation ── */}
-      <div className="flex border-b border-gray-200 overflow-x-auto no-scrollbar gap-1">
+      <div className="flex border-b border-[#1c2028] overflow-x-auto no-scrollbar gap-1">
         {TABS.map(({ id, label, icon: Icon }) => {
           const counts = {
             sources: sources.length,
@@ -303,10 +303,10 @@ export default function ProjectView({ projectId, onBack }) {
             <button
               key={id}
               onClick={() => setActiveTab(id)}
-              className={`flex items-center gap-1.5 px-3 py-2.5 text-xs font-medium border-b-2 whitespace-nowrap transition-colors shrink-0 ${
+              className={`flex items-center gap-1.5 px-3 py-2.5 text-xs font-semibold border-b-2 whitespace-nowrap transition-colors shrink-0 ${
                 activeTab === id
-                  ? 'border-charcoal-900 text-charcoal-900 font-semibold'
-                  : 'border-transparent text-gray-500 hover:text-charcoal-900'
+                  ? 'border-[#a3e635] text-[#a3e635]'
+                  : 'border-transparent text-gray-400 hover:text-[#a3e635]'
               }`}
             >
               <Icon size={13} />
@@ -314,7 +314,7 @@ export default function ProjectView({ projectId, onBack }) {
               {count !== undefined && count > 0 && (
                 <span
                   className={`text-[10px] px-1.5 py-0.2 rounded-full font-bold ${
-                    activeTab === id ? 'bg-charcoal-900 text-white' : 'bg-gray-100 text-gray-600'
+                    activeTab === id ? 'bg-[#a3e635] text-[#08090a]' : 'bg-[#181b22] text-gray-400'
                   }`}
                 >
                   {count}

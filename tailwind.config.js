@@ -12,14 +12,20 @@ export default {
       },
       colors: {
         cream: {
-          50: '#fdfcf8',
-          100: '#faf8f3',
-          200: '#f5f1e8',
-          300: '#ede7d6',
+          50: '#0d0f12',
+          100: '#08090a',
+          200: '#14171d',
+          300: '#1c212a',
         },
         charcoal: {
-          800: '#1a1a1a',
-          900: '#111111',
+          800: '#bef264',
+          900: '#a3e635',
+        },
+        lime: {
+          accent: '#a3e635',
+          bright: '#ccff00',
+          soft: '#bef264',
+          dark: '#65a30d',
         }
       },
     },

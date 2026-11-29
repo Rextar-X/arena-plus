@@ -20,10 +20,10 @@ export default function MyChannels({ channels, blocks, onNavigate, onCreateChann
     <div className="max-w-5xl mx-auto px-6 py-8">
       <div className="flex items-center justify-between mb-6">
         <div>
-          <h1 className="text-xl font-semibold text-charcoal-900">My Channels</h1>
-          <p className="text-sm text-gray-500 mt-0.5">{channels.length} channel{channels.length !== 1 ? 's' : ''}</p>
+          <h1 className="text-2xl font-bold text-[#a3e635] tracking-tight">My Channels</h1>
+          <p className="text-sm text-gray-400 mt-0.5">{channels.length} channel{channels.length !== 1 ? 's' : ''}</p>
         </div>
-        <button onClick={onCreateChannel} className="btn-primary flex items-center gap-1.5">
+        <button onClick={onCreateChannel} className="btn-primary flex items-center gap-1.5 shadow-[0_0_15px_rgba(163,230,53,0.3)]">
           <Plus size={14} /> New Channel
         </button>
       </div>
@@ -31,7 +31,7 @@ export default function MyChannels({ channels, blocks, onNavigate, onCreateChann
       {/* Search */}
       {channels.length > 0 && (
         <div className="relative mb-6 max-w-sm">
-          <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" />
+          <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-[#a3e635]" />
           <input
             value={query}
             onChange={(e) => setQuery(e.target.value)}

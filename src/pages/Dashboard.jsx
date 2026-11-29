@@ -26,13 +26,13 @@ export default function Dashboard({ channels, blocks, onNavigate, onCreateChanne
     <div className="max-w-5xl mx-auto px-6 py-8">
       {/* Hero */}
       <div className="mb-10">
-        <h1 className="text-3xl font-semibold text-charcoal-900 leading-tight mb-2">
+        <h1 className="text-3xl font-bold text-[#a3e635] leading-tight mb-2 tracking-tight">
           Your space for connected ideas.
         </h1>
-        <p className="text-gray-500 text-base mb-5">
+        <p className="text-gray-400 text-base mb-5">
           Collect, organize, and discover knowledge across all your channels.
         </p>
-        <button onClick={onCreateChannel} className="btn-primary flex items-center gap-2 text-sm">
+        <button onClick={onCreateChannel} className="btn-primary flex items-center gap-2 text-sm shadow-[0_0_20px_rgba(163,230,53,0.3)]">
           <Plus size={15} />
           Create Channel
         </button>
@@ -42,19 +42,19 @@ export default function Dashboard({ channels, blocks, onNavigate, onCreateChanne
       {recentlyViewed.length > 0 && (
         <section className="mb-10">
           <div className="flex items-center gap-2 mb-4">
-            <h2 className="text-xs font-semibold text-gray-500 uppercase tracking-wider">Recently Viewed</h2>
-            <Eye size={12} className="text-gray-400" />
+            <h2 className="text-xs font-bold text-[#bef264] uppercase tracking-wider">Recently Viewed</h2>
+            <Eye size={12} className="text-[#a3e635]" />
           </div>
           <div className="flex gap-2 flex-wrap">
             {recentlyViewed.map((item) => (
               <button
                 key={`${item.type}-${item.id}`}
                 onClick={() => onNavigate(item.type === 'channel' ? 'channel' : 'project', item.id)}
-                className="flex items-center gap-2 px-3 py-1.5 bg-white border border-gray-200 rounded-sm text-sm hover:border-gray-300 hover:bg-cream-50 transition-all"
+                className="flex items-center gap-2 px-3 py-1.5 bg-[#0e1014] border border-[#1f242c] rounded-sm text-sm hover:border-[#a3e635]/50 hover:bg-[#151820] transition-all"
               >
-                <span className={`w-1.5 h-1.5 rounded-full ${item.type === 'channel' ? 'bg-blue-400' : 'bg-purple-400'}`} />
-                <span className="text-charcoal-900 font-medium">{item.title}</span>
-                <span className="text-xs text-gray-400">{formatRelativeTime(item.visitedAt)}</span>
+                <span className={`w-1.5 h-1.5 rounded-full ${item.type === 'channel' ? 'bg-[#a3e635]' : 'bg-[#ccff00]'}`} />
+                <span className="text-[#f3f4f6] font-medium">{item.title}</span>
+                <span className="text-xs text-gray-500">{formatRelativeTime(item.visitedAt)}</span>
               </button>
             ))}
           </div>
@@ -65,7 +65,7 @@ export default function Dashboard({ channels, blocks, onNavigate, onCreateChanne
       {recentChannels.length > 0 && (
         <section className="mb-10">
           <div className="flex items-center justify-between mb-4">
-            <h2 className="text-xs font-semibold text-gray-500 uppercase tracking-wider">Recent Channels</h2>
+            <h2 className="text-xs font-bold text-[#bef264] uppercase tracking-wider">Recent Channels</h2>
             <button onClick={() => onNavigate('channels')} className="btn-ghost flex items-center gap-1 text-xs">
               View all <ArrowRight size={12} />
             </button>
@@ -85,9 +85,9 @@ export default function Dashboard({ channels, blocks, onNavigate, onCreateChanne
 
       {/* Empty state */}
       {channels.length === 0 && (
-        <div className="text-center py-16 border border-dashed border-gray-200 rounded-sm mb-10">
-          <Layers size={32} className="mx-auto text-gray-300 mb-3" />
-          <p className="text-gray-500 text-sm mb-3">You have no channels yet.</p>
+        <div className="text-center py-16 border border-dashed border-[#222732] bg-[#0e1014]/50 rounded-sm mb-10">
+          <Layers size={32} className="mx-auto text-gray-500 mb-3" />
+          <p className="text-gray-400 text-sm mb-3">You have no channels yet.</p>
           <button onClick={onCreateChannel} className="btn-primary">Create your first channel</button>
         </div>
       )}
@@ -95,24 +95,26 @@ export default function Dashboard({ channels, blocks, onNavigate, onCreateChanne
       {/* Recent Blocks */}
       {recentBlocks.length > 0 && (
         <section className="mb-10">
-          <h2 className="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-4">Recently Added Blocks</h2>
-          <div className="space-y-1 border border-gray-200 rounded-sm overflow-hidden bg-white">
+          <h2 className="text-xs font-bold text-[#bef264] uppercase tracking-wider mb-4">Recently Added Blocks</h2>
+          <div className="space-y-1 border border-[#1f242c] rounded-sm overflow-hidden bg-[#0e1014]">
             {recentBlocks.map((blk) => {
               const ch = channels.find((c) => c.id === blk.channelId);
               return (
                 <button
                   key={blk.id}
                   onClick={() => ch && onNavigate('channel', ch.id)}
-                  className="w-full px-4 py-3 text-left hover:bg-cream-100 transition-colors flex items-center gap-4 border-b border-gray-100 last:border-0"
+                  className="w-full px-4 py-3 text-left hover:bg-[#151820] transition-colors flex items-center gap-4 border-b border-[#1a1d24] last:border-0 group"
                 >
                   <span className={`text-xs px-2 py-0.5 rounded-full border shrink-0 ${
-                    blk.type === 'text' ? 'border-blue-200 text-blue-600 bg-blue-50' :
-                    blk.type === 'image' ? 'border-green-200 text-green-600 bg-green-50' :
-                    'border-purple-200 text-purple-600 bg-purple-50'
+                    blk.type === 'text' ? 'border-lime-500/30 text-[#a3e635] bg-lime-950/40' :
+                    blk.type === 'image' ? 'border-emerald-500/30 text-emerald-400 bg-emerald-950/40' :
+                    'border-cyan-500/30 text-cyan-400 bg-cyan-950/40'
                   }`}>{blk.type}</span>
-                  <span className="flex-1 text-sm text-charcoal-900 truncate">{blk.title || blk.url || blk.content?.slice(0, 50) || 'Untitled'}</span>
-                  <span className="text-xs text-gray-400 shrink-0">{ch?.title}</span>
-                  <span className="text-xs text-gray-400 shrink-0 flex items-center gap-1">
+                  <span className="flex-1 text-sm text-[#f3f4f6] truncate group-hover:text-[#a3e635] transition-colors">
+                    {blk.title || blk.url || blk.content?.slice(0, 50) || 'Untitled'}
+                  </span>
+                  <span className="text-xs text-gray-500 shrink-0">{ch?.title}</span>
+                  <span className="text-xs text-gray-500 shrink-0 flex items-center gap-1">
                     <Clock size={10} /> {formatRelativeTime(blk.createdAt)}
                   </span>
                 </button>
@@ -125,7 +127,7 @@ export default function Dashboard({ channels, blocks, onNavigate, onCreateChanne
       {/* Explore */}
       <section>
         <div className="flex items-center justify-between mb-4">
-          <h2 className="text-xs font-semibold text-gray-500 uppercase tracking-wider">Explore</h2>
+          <h2 className="text-xs font-bold text-[#bef264] uppercase tracking-wider">Explore</h2>
           <button onClick={() => onNavigate('explore')} className="btn-ghost flex items-center gap-1 text-xs">
             Discover more <ArrowRight size={12} />
           </button>
@@ -135,20 +137,22 @@ export default function Dashboard({ channels, blocks, onNavigate, onCreateChanne
             <div
               key={ch.id}
               onClick={() => onNavigate('explore')}
-              className="card overflow-hidden cursor-pointer hover:shadow-md transition-shadow group"
+              className="card overflow-hidden cursor-pointer hover:shadow-xl transition-all group bg-[#0e1014] border border-[#1f242c]"
             >
-              <div className="h-24 overflow-hidden">
+              <div className="h-24 overflow-hidden bg-[#14171d]">
                 <ImageWithFallback
                   src={ch.thumbnail}
                   alt={ch.title}
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300 opacity-90 group-hover:opacity-100"
                 />
               </div>
               <div className="p-3">
-                <span className="text-xs text-gray-400">{ch.category}</span>
-                <h3 className="text-sm font-medium text-charcoal-900 mt-0.5 leading-snug">{ch.title}</h3>
-                <p className="text-xs text-gray-500 mt-1 line-clamp-2">{ch.description}</p>
-                <p className="text-xs text-gray-400 mt-2">{ch.blockCount} blocks · @{ch.author}</p>
+                <span className="text-xs font-mono text-[#bef264]">{ch.category}</span>
+                <h3 className="text-sm font-semibold text-[#f3f4f6] group-hover:text-[#a3e635] transition-colors mt-0.5 leading-snug">
+                  {ch.title}
+                </h3>
+                <p className="text-xs text-gray-400 mt-1 line-clamp-2">{ch.description}</p>
+                <p className="text-xs text-gray-500 mt-2 font-mono">{ch.blockCount} blocks · @{ch.author}</p>
               </div>
             </div>
           ))}
