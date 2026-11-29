@@ -13,34 +13,34 @@ import {
 // Color themes
 const THEMES = {
   obsidian: {
-    name: 'Obsidian',
-    bg: '#0a0a0d',
-    textPrimary: '#f4f3ef',
-    textSecondary: '#8a8880',
-    accent: '#38bdf8', // Electric Cyan
-    accentGlow: 'rgba(56, 189, 248, 0.35)',
-    cardBg: 'rgba(255, 255, 255, 0.04)',
-    cardBorder: 'rgba(255, 255, 255, 0.1)',
-    pillBg: '#f4f3ef',
-    pillText: '#0a0a0d',
-    coreColor: 0x38bdf8,
-    attenuationColor: 0x0ea5e9,
-    lightIntensity: 2.2,
+    name: 'Obsidian Lime',
+    bg: '#08090a',
+    textPrimary: '#a3e635', // Vibrant Lime Green
+    textSecondary: '#bef264', // Soft Lime
+    accent: '#ccff00', // Electric Lime Accent
+    accentGlow: 'rgba(163, 230, 53, 0.45)',
+    cardBg: 'rgba(163, 230, 53, 0.05)',
+    cardBorder: 'rgba(163, 230, 53, 0.22)',
+    pillBg: '#a3e635',
+    pillText: '#08090a',
+    coreColor: 0xa3e635,
+    attenuationColor: 0x65a30d,
+    lightIntensity: 2.4,
   },
   alabaster: {
-    name: 'Alabaster',
-    bg: '#f6f4ee',
-    textPrimary: '#121214',
-    textSecondary: '#63615a',
-    accent: '#d97706', // Warm Amber
-    accentGlow: 'rgba(217, 119, 6, 0.35)',
-    cardBg: 'rgba(0, 0, 0, 0.03)',
-    cardBorder: 'rgba(0, 0, 0, 0.08)',
-    pillBg: '#121214',
-    pillText: '#f6f4ee',
-    coreColor: 0xf59e0b,
-    attenuationColor: 0xd97706,
-    lightIntensity: 1.8,
+    name: 'Neon Lime',
+    bg: '#0c120c',
+    textPrimary: '#ccff00', // Bright Acid Lime
+    textSecondary: '#a3e635',
+    accent: '#84cc16',
+    accentGlow: 'rgba(204, 255, 0, 0.5)',
+    cardBg: 'rgba(204, 255, 0, 0.06)',
+    cardBorder: 'rgba(204, 255, 0, 0.25)',
+    pillBg: '#ccff00',
+    pillText: '#000000',
+    coreColor: 0xccff00,
+    attenuationColor: 0x84cc16,
+    lightIntensity: 2.2,
   }
 };
 
@@ -63,7 +63,7 @@ export default function AnimatedHeroLanding({ onEnterApp, onNavigateSection }) {
     ctx.clearRect(0, 0, 1024, 1536);
 
     // Grid crosshairs
-    ctx.strokeStyle = isDark ? 'rgba(255,255,255,0.18)' : 'rgba(0,0,0,0.18)';
+    ctx.strokeStyle = 'rgba(163, 230, 53, 0.25)';
     ctx.lineWidth = 1.5;
     
     // Outer border guide
@@ -84,16 +84,16 @@ export default function AnimatedHeroLanding({ onEnterApp, onNavigateSection }) {
     drawCross(964, 1476);
 
     // Editorial text markings
-    ctx.fillStyle = isDark ? '#ffffff' : '#111111';
+    ctx.fillStyle = '#a3e635';
     ctx.font = 'bold 36px "Space Grotesk", sans-serif';
     ctx.fillText('ARENA+ // HYPER-BLOCK', 70, 130);
 
     ctx.font = '500 20px "Space Grotesk", monospace';
-    ctx.fillStyle = isDark ? 'rgba(255,255,255,0.7)' : 'rgba(0,0,0,0.7)';
+    ctx.fillStyle = '#bef264';
     ctx.fillText('NODE_ID: 0x8F4E2 · LATENT GRAPH', 70, 170);
 
     // Middle technical coordinate scale
-    ctx.fillStyle = isDark ? 'rgba(255,255,255,0.4)' : 'rgba(0,0,0,0.4)';
+    ctx.fillStyle = 'rgba(163, 230, 53, 0.4)';
     for (let i = 0; i < 20; i++) {
       const y = 300 + i * 45;
       ctx.fillRect(70, y, i % 5 === 0 ? 30 : 12, 1.5);
@@ -104,7 +104,7 @@ export default function AnimatedHeroLanding({ onEnterApp, onNavigateSection }) {
     }
 
     // Centered glyph
-    ctx.fillStyle = isDark ? '#38bdf8' : '#d97706';
+    ctx.fillStyle = '#ccff00';
     ctx.font = '900 140px "Anton", sans-serif';
     ctx.textAlign = 'center';
     ctx.fillText('+', 512, 800);
@@ -112,10 +112,10 @@ export default function AnimatedHeroLanding({ onEnterApp, onNavigateSection }) {
     // Bottom block metadata
     ctx.textAlign = 'left';
     ctx.font = 'bold 18px "Space Grotesk", monospace';
-    ctx.fillStyle = isDark ? 'rgba(255,255,255,0.85)' : 'rgba(0,0,0,0.85)';
+    ctx.fillStyle = '#a3e635';
     ctx.fillText('STATUS: SYNAPTIC_CONNECTED', 70, 1380);
     ctx.font = '14px "Space Grotesk", monospace';
-    ctx.fillStyle = isDark ? 'rgba(255,255,255,0.5)' : 'rgba(0,0,0,0.5)';
+    ctx.fillStyle = 'rgba(190, 242, 100, 0.8)';
     ctx.fillText('CHANNELS: 14 // MUTUAL CONNECTIONS: 38', 70, 1410);
 
     const texture = new THREE.CanvasTexture(canvas);
@@ -137,35 +137,35 @@ export default function AnimatedHeroLanding({ onEnterApp, onNavigateSection }) {
     ctx.fill();
 
     // Border
-    ctx.strokeStyle = isDark ? 'rgba(255,255,255,0.15)' : 'rgba(0,0,0,0.12)';
+    ctx.strokeStyle = 'rgba(163, 230, 53, 0.25)';
     ctx.lineWidth = 3;
     ctx.stroke();
 
     // Tag Pill
-    ctx.fillStyle = isDark ? 'rgba(56,189,248,0.18)' : 'rgba(217,119,6,0.12)';
+    ctx.fillStyle = 'rgba(163, 230, 53, 0.15)';
     ctx.beginPath();
     ctx.roundRect(30, 30, 140, 32, 16);
     ctx.fill();
 
-    ctx.fillStyle = isDark ? '#38bdf8' : '#d97706';
+    ctx.fillStyle = '#a3e635';
     ctx.font = 'bold 13px "Space Grotesk", sans-serif';
     ctx.fillText(tag.toUpperCase(), 46, 51);
 
     // Title
-    ctx.fillStyle = isDark ? '#ffffff' : '#0f0f11';
+    ctx.fillStyle = '#bef264';
     ctx.font = 'bold 24px "Space Grotesk", sans-serif';
     ctx.fillText(title, 32, 115);
 
     // Subtitle body text
-    ctx.fillStyle = isDark ? '#9ca3af' : '#4b5563';
+    ctx.fillStyle = '#d9f99d';
     ctx.font = '15px "Newsreader", serif';
     ctx.fillText(subtitle, 32, 160);
 
     // Footer decoration
-    ctx.fillStyle = isDark ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.06)';
+    ctx.fillStyle = 'rgba(163, 230, 53, 0.15)';
     ctx.fillRect(32, 280, 448, 1);
 
-    ctx.fillStyle = isDark ? '#6b7280' : '#9ca3af';
+    ctx.fillStyle = '#a3e635';
     ctx.font = '12px monospace';
     ctx.fillText('ARENA+ BLOCK // SYNCED', 32, 312);
 
@@ -232,7 +232,7 @@ export default function AnimatedHeroLanding({ onEnterApp, onNavigateSection }) {
     dirLight1.position.set(5, 8, 6);
     scene.add(dirLight1);
 
-    const dirLight2 = new THREE.DirectionalLight(0x38bdf8, 1.4);
+    const dirLight2 = new THREE.DirectionalLight(0xa3e635, 1.8);
     dirLight2.position.set(-6, -4, 4);
     scene.add(dirLight2);
 
@@ -256,7 +256,7 @@ export default function AnimatedHeroLanding({ onEnterApp, onNavigateSection }) {
       specularIntensity: 1.0,
       clearcoat: 1.0,
       clearcoatRoughness: 0.08,
-      attenuationColor: isDark ? 0x0284c7 : 0xd97706,
+      attenuationColor: 0x65a30d,
       attenuationDistance: 2.2,
       map: etchedTexture,
     });
@@ -267,9 +267,9 @@ export default function AnimatedHeroLanding({ onEnterApp, onNavigateSection }) {
     // 2. Inner Refractive / Neural Core
     const coreGeometry = new THREE.OctahedronGeometry(0.75, 1);
     const coreMaterial = new THREE.MeshStandardMaterial({
-      color: isDark ? 0x38bdf8 : 0xf59e0b,
-      emissive: isDark ? 0x0284c7 : 0xd97706,
-      emissiveIntensity: 0.65,
+      color: 0xa3e635,
+      emissive: 0x65a30d,
+      emissiveIntensity: 0.85,
       roughness: 0.2,
       metalness: 0.5,
       wireframe: true,
@@ -282,7 +282,7 @@ export default function AnimatedHeroLanding({ onEnterApp, onNavigateSection }) {
     const nodeSpheres = [];
     const nodeGeo = new THREE.SphereGeometry(0.045, 16, 16);
     const nodeMat = new THREE.MeshBasicMaterial({
-      color: isDark ? 0x7dd3fc : 0xfbbf24,
+      color: 0xccff00,
     });
 
     const nodePositions = [
@@ -304,9 +304,9 @@ export default function AnimatedHeroLanding({ onEnterApp, onNavigateSection }) {
 
     // Connecting Synaptic Lines
     const lineMat = new THREE.LineBasicMaterial({
-      color: isDark ? 0x0284c7 : 0xf59e0b,
+      color: 0x84cc16,
       transparent: true,
-      opacity: 0.45,
+      opacity: 0.65,
     });
     const linePoints = [];
     for (let i = 0; i < nodePositions.length - 1; i++) {
@@ -587,11 +587,12 @@ export default function AnimatedHeroLanding({ onEnterApp, onNavigateSection }) {
         {/* Giant Editorial Wordmark Behind Artifact */}
         <div className="absolute inset-0 flex items-center justify-center pointer-events-none select-none z-0">
           <h1 
-            className="text-[18vw] sm:text-[22vw] font-black tracking-[-0.04em] leading-none opacity-20 transition-all duration-700"
+            className="text-[18vw] sm:text-[22vw] font-black tracking-[-0.04em] leading-none opacity-30 transition-all duration-700 select-none"
             style={{
               fontFamily: "'Anton', sans-serif",
-              color: themeKey === 'obsidian' ? '#ffffff' : '#000000',
-              WebkitTextStroke: themeKey === 'obsidian' ? '2px rgba(255,255,255,0.4)' : '2px rgba(0,0,0,0.4)',
+              color: '#a3e635',
+              WebkitTextStroke: '2px #bef264',
+              filter: 'drop-shadow(0 0 55px rgba(163, 230, 53, 0.45))',
             }}
           >
             ARENA+
@@ -602,21 +603,23 @@ export default function AnimatedHeroLanding({ onEnterApp, onNavigateSection }) {
         <div className="text-center max-w-xl z-10">
           <div 
             className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-[11px] font-semibold tracking-[0.2em] uppercase border mb-4"
-            style={{ borderColor: theme.cardBorder, backgroundColor: theme.cardBg }}
+            style={{ borderColor: theme.cardBorder, backgroundColor: theme.cardBg, color: '#a3e635' }}
           >
-            <span className="w-1.5 h-1.5 rounded-full animate-pulse" style={{ backgroundColor: theme.accent }} />
+            <span className="w-1.5 h-1.5 rounded-full animate-pulse" style={{ backgroundColor: '#ccff00' }} />
             <span>AI Knowledge & Research Platform</span>
           </div>
-          <h2 className="text-2xl sm:text-4xl font-light tracking-tight">
+          <h2 className="text-2xl sm:text-4xl font-light tracking-tight text-[#a3e635]">
             Collect ideas. Connect knowledge. <br />
-            <span className="font-semibold italic font-serif">Discover something new.</span>
+            <span className="font-semibold italic font-serif text-[#bef264] drop-shadow-[0_0_25px_rgba(163,230,53,0.35)]">
+              Discover something new.
+            </span>
           </h2>
         </div>
 
         {/* Bottom Hero Callout & Quick Launch */}
         <div className="w-full max-w-4xl flex flex-col sm:flex-row items-center justify-between gap-6 z-10">
           <div className="text-left max-w-md">
-            <p className="text-xs sm:text-sm tracking-wide leading-relaxed" style={{ color: theme.textSecondary }}>
+            <p className="text-xs sm:text-sm tracking-wide leading-relaxed text-[#d9f99d]">
               An editorial, distraction-free environment for visual thinkers and deep researchers. Inspired by Are.na, elevated by intelligent synthesis.
             </p>
           </div>
@@ -624,7 +627,7 @@ export default function AnimatedHeroLanding({ onEnterApp, onNavigateSection }) {
           <div className="flex items-center gap-4">
             <button
               onClick={onEnterApp}
-              className="px-6 py-3 rounded-full text-xs font-bold tracking-widest uppercase transition-all duration-200 hover:scale-105 flex items-center gap-2 shadow-xl"
+              className="px-6 py-3 rounded-full text-xs font-bold tracking-widest uppercase transition-all duration-200 hover:scale-105 flex items-center gap-2 shadow-xl hover:shadow-[0_0_25px_rgba(163,230,53,0.5)]"
               style={{ backgroundColor: theme.pillBg, color: theme.pillText }}
             >
               <span>Explore Workspace</span>
@@ -634,7 +637,7 @@ export default function AnimatedHeroLanding({ onEnterApp, onNavigateSection }) {
         </div>
 
         {/* Scroll Indicator */}
-        <div className="absolute bottom-6 left-1/2 -translate-x-1/2 flex flex-col items-center gap-1 text-[11px] tracking-[0.2em] uppercase text-gray-500 animate-bounce">
+        <div className="absolute bottom-6 left-1/2 -translate-x-1/2 flex flex-col items-center gap-1 text-[11px] tracking-[0.2em] uppercase text-[#a3e635] animate-bounce">
           <span>Scroll</span>
           <ChevronDown size={14} />
         </div>
@@ -654,20 +657,19 @@ export default function AnimatedHeroLanding({ onEnterApp, onNavigateSection }) {
           </p>
 
           <h2 
-            className="text-4xl sm:text-6xl md:text-7xl font-black uppercase tracking-tight leading-[0.95] mb-8"
+            className="text-4xl sm:text-6xl md:text-7xl font-black uppercase tracking-tight leading-[0.95] mb-8 text-[#a3e635]"
             style={{ fontFamily: "'Anton', sans-serif" }}
           >
             COLLECT EVERYTHING.<br />
             <span 
-              className="italic font-serif font-light text-3xl sm:text-5xl tracking-normal normal-case block mt-2"
-              style={{ color: theme.textSecondary }}
+              className="italic font-serif font-light text-3xl sm:text-5xl tracking-normal normal-case block mt-2 text-[#bef264]"
             >
               Without algorithmic noise.
             </span>
           </h2>
 
-          <p className="text-base sm:text-lg leading-relaxed mb-8 font-light" style={{ color: theme.textSecondary }}>
-            The web was conceived as a decentralized tapestry of human curiosity. ARENA+ discards endless dopamine feeds and predictive ranking in favor of the pure <strong className="font-semibold text-white">Block</strong>: quotes, articles, visuals, PDFs, and notes kept in their uncorrupted context.
+          <p className="text-base sm:text-lg leading-relaxed mb-8 font-light text-[#d9f99d]">
+            The web was conceived as a decentralized tapestry of human curiosity. ARENA+ discards endless dopamine feeds and predictive ranking in favor of the pure <strong className="font-semibold text-[#ccff00]">Block</strong>: quotes, articles, visuals, PDFs, and notes kept in their uncorrupted context.
           </p>
 
           <div className="grid grid-cols-2 sm:grid-cols-3 gap-4">
@@ -710,20 +712,19 @@ export default function AnimatedHeroLanding({ onEnterApp, onNavigateSection }) {
           </p>
 
           <h2 
-            className="text-4xl sm:text-6xl md:text-7xl font-black uppercase tracking-tight leading-[0.95] mb-8"
+            className="text-4xl sm:text-6xl md:text-7xl font-black uppercase tracking-tight leading-[0.95] mb-8 text-[#a3e635]"
             style={{ fontFamily: "'Anton', sans-serif" }}
           >
             ONE BLOCK.<br />
             MANY CHANNELS.<br />
             <span 
-              className="italic font-serif font-light text-3xl sm:text-5xl tracking-normal normal-case block mt-2"
-              style={{ color: theme.textSecondary }}
+              className="italic font-serif font-light text-3xl sm:text-5xl tracking-normal normal-case block mt-2 text-[#bef264]"
             >
               Zero data duplication.
             </span>
           </h2>
 
-          <p className="text-base sm:text-lg leading-relaxed mb-8 font-light" style={{ color: theme.textSecondary }}>
+          <p className="text-base sm:text-lg leading-relaxed mb-8 font-light text-[#d9f99d]">
             In traditional tools, duplicating a note creates disconnected copies. In ARENA+, blocks connect into channels like synaptic paths in a brain. One block can belong to 10 channels simultaneously—updating in one updates across all.
           </p>
 
@@ -767,14 +768,14 @@ export default function AnimatedHeroLanding({ onEnterApp, onNavigateSection }) {
           </p>
 
           <h2 
-            className="text-4xl sm:text-6xl md:text-7xl font-black uppercase tracking-tight leading-[0.95] mb-6"
+            className="text-4xl sm:text-6xl md:text-7xl font-black uppercase tracking-tight leading-[0.95] mb-6 text-[#a3e635]"
             style={{ fontFamily: "'Anton', sans-serif" }}
           >
             FROM COLLECTING<br />
             TO MASTERING.
           </h2>
 
-          <p className="text-base sm:text-lg leading-relaxed mb-10 font-light" style={{ color: theme.textSecondary }}>
+          <p className="text-base sm:text-lg leading-relaxed mb-10 font-light text-[#d9f99d]">
             ARENA+ features a built-in research and memory engine designed around cognitive retention and honest AI synthesis.
           </p>
 
@@ -862,13 +863,13 @@ export default function AnimatedHeroLanding({ onEnterApp, onNavigateSection }) {
           </p>
 
           <h2 
-            className="text-5xl sm:text-7xl font-black uppercase tracking-tight mb-6"
+            className="text-5xl sm:text-7xl font-black uppercase tracking-tight mb-6 text-[#a3e635] drop-shadow-[0_0_35px_rgba(163,230,53,0.35)]"
             style={{ fontFamily: "'Anton', sans-serif" }}
           >
             BEGIN YOUR RESEARCH ARCHIVE.
           </h2>
 
-          <p className="text-sm sm:text-base leading-relaxed mb-10 font-light" style={{ color: theme.textSecondary }}>
+          <p className="text-sm sm:text-base leading-relaxed mb-10 font-light text-[#d9f99d]">
             Free, private, and running 100% locally in your browser. Build your channels, link your discoveries, and master new subjects.
           </p>
 

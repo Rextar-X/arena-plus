@@ -69,7 +69,7 @@ export default function HeroLanding({ onComplete, autoTransition = true }) {
       {/* Skip / Enter button in top corner for instant access */}
       <button
         onClick={handleManualEnter}
-        className="absolute top-6 right-8 text-xs font-medium text-gray-500 hover:text-white transition-colors duration-200 tracking-wider flex items-center gap-1.5"
+        className="absolute top-6 right-8 text-xs font-semibold text-[#a3e635] hover:text-[#bef264] transition-colors duration-200 tracking-wider flex items-center gap-1.5"
       >
         <span>Enter</span>
         <ArrowRight size={13} />
@@ -80,8 +80,8 @@ export default function HeroLanding({ onComplete, autoTransition = true }) {
         <h1
           className={`flex items-baseline text-6xl sm:text-8xl md:text-9xl font-bold tracking-[0.14em] sm:tracking-[0.18em] transition-all duration-1000 ${
             isGlow
-              ? 'text-white drop-shadow-[0_0_35px_rgba(255,255,255,0.45)]'
-              : 'text-white'
+              ? 'text-[#a3e635] drop-shadow-[0_0_45px_rgba(163,230,53,0.65)]'
+              : 'text-[#a3e635]'
           }`}
           style={{
             fontFamily: "'Inter', -apple-system, BlinkMacSystemFont, sans-serif",
@@ -98,7 +98,7 @@ export default function HeroLanding({ onComplete, autoTransition = true }) {
                   isRevealed
                     ? 'opacity-100 translate-y-0 filter-none'
                     : 'opacity-0 translate-y-5 blur-[1px]'
-                } ${isPlus ? 'text-gray-300 font-light text-[0.85em] ml-1 sm:ml-2' : ''}`}
+                } ${isPlus ? 'text-[#bef264] font-light text-[0.85em] ml-1 sm:ml-2' : ''}`}
                 style={{
                   transitionTimingFunction: 'cubic-bezier(0.16, 1, 0.3, 1)',
                 }}
@@ -121,7 +121,7 @@ export default function HeroLanding({ onComplete, autoTransition = true }) {
           transitionTimingFunction: 'cubic-bezier(0.16, 1, 0.3, 1)',
         }}
       >
-        <p className="text-xs sm:text-sm tracking-[0.25em] text-gray-400 font-light uppercase">
+        <p className="text-xs sm:text-sm tracking-[0.25em] text-[#bef264] font-medium uppercase drop-shadow-[0_0_15px_rgba(163,230,53,0.3)]">
           Collect · Connect · Discover
         </p>
       </div>
