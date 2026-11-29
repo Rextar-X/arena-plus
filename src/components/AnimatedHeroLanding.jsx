@@ -52,77 +52,6 @@ export default function AnimatedHeroLanding({ onEnterApp, onNavigateSection }) {
   const [activeSection, setActiveSection] = useState(0);
   const theme = THEMES[themeKey];
 
-  // Canvas textures generator
-  const createEtchedTexture = useCallback((isDark) => {
-    const canvas = document.createElement('canvas');
-    canvas.width = 1024;
-    canvas.height = 1536;
-    const ctx = canvas.getContext('2d');
-
-    // Background
-    ctx.clearRect(0, 0, 1024, 1536);
-
-    // Grid crosshairs
-    ctx.strokeStyle = 'rgba(163, 230, 53, 0.25)';
-    ctx.lineWidth = 1.5;
-    
-    // Outer border guide
-    ctx.strokeRect(40, 40, 944, 1456);
-    
-    // Cross marks in corners
-    const drawCross = (x, y) => {
-      ctx.beginPath();
-      ctx.moveTo(x - 12, y);
-      ctx.lineTo(x + 12, y);
-      ctx.moveTo(x, y - 12);
-      ctx.lineTo(x, y + 12);
-      ctx.stroke();
-    };
-    drawCross(60, 60);
-    drawCross(964, 60);
-    drawCross(60, 1476);
-    drawCross(964, 1476);
-
-    // Editorial text markings
-    ctx.fillStyle = '#a3e635';
-    ctx.font = 'bold 36px "Space Grotesk", sans-serif';
-    ctx.fillText('ARENA+ // HYPER-BLOCK', 70, 130);
-
-    ctx.font = '500 20px "Space Grotesk", monospace';
-    ctx.fillStyle = '#bef264';
-    ctx.fillText('NODE_ID: 0x8F4E2 · LATENT GRAPH', 70, 170);
-
-    // Middle technical coordinate scale
-    ctx.fillStyle = 'rgba(163, 230, 53, 0.4)';
-    for (let i = 0; i < 20; i++) {
-      const y = 300 + i * 45;
-      ctx.fillRect(70, y, i % 5 === 0 ? 30 : 12, 1.5);
-      if (i % 5 === 0) {
-        ctx.font = '14px monospace';
-        ctx.fillText(`+${i * 5}`, 110, y + 4);
-      }
-    }
-
-    // Centered glyph
-    ctx.fillStyle = '#ccff00';
-    ctx.font = '900 140px "Anton", sans-serif';
-    ctx.textAlign = 'center';
-    ctx.fillText('+', 512, 800);
-
-    // Bottom block metadata
-    ctx.textAlign = 'left';
-    ctx.font = 'bold 18px "Space Grotesk", monospace';
-    ctx.fillStyle = '#a3e635';
-    ctx.fillText('STATUS: SYNAPTIC_CONNECTED', 70, 1380);
-    ctx.font = '14px "Space Grotesk", monospace';
-    ctx.fillStyle = 'rgba(190, 242, 100, 0.8)';
-    ctx.fillText('CHANNELS: 14 // MUTUAL CONNECTIONS: 38', 70, 1410);
-
-    const texture = new THREE.CanvasTexture(canvas);
-    texture.needsUpdate = true;
-    return texture;
-  }, []);
-
   // Card textures for floating objects
   const createCardTexture = useCallback((title, subtitle, tag, isDark, type) => {
     const canvas = document.createElement('canvas');
@@ -174,27 +103,6 @@ export default function AnimatedHeroLanding({ onEnterApp, onNavigateSection }) {
     return texture;
   }, []);
 
-  // Soft drop shadow texture
-  const createShadowTexture = useCallback(() => {
-    const canvas = document.createElement('canvas');
-    canvas.width = 512;
-    canvas.height = 512;
-    const ctx = canvas.getContext('2d');
-
-    const grad = ctx.createRadialGradient(256, 256, 10, 256, 256, 240);
-    grad.addColorStop(0, 'rgba(0, 0, 0, 0.7)');
-    grad.addColorStop(0.3, 'rgba(0, 0, 0, 0.4)');
-    grad.addColorStop(0.7, 'rgba(0, 0, 0, 0.1)');
-    grad.addColorStop(1, 'rgba(0, 0, 0, 0)');
-
-    ctx.fillStyle = grad;
-    ctx.fillRect(0, 0, 512, 512);
-
-    const texture = new THREE.CanvasTexture(canvas);
-    texture.needsUpdate = true;
-    return texture;
-  }, []);
-
   // Main Three.js Scene Setup
   useEffect(() => {
     const container = mountRef.current;
@@ -236,102 +144,27 @@ export default function AnimatedHeroLanding({ onEnterApp, onNavigateSection }) {
     dirLight2.position.set(-6, -4, 4);
     scene.add(dirLight2);
 
-    // Central Monolith Group (Pinned Knowledge Block)
-    const monolithGroup = new THREE.Group();
-    scene.add(monolithGroup);
-
-    // 1. Outer Refractive Glass Shell
+    // Subtle Ambient Star / Synaptic Particle Field in background
     const isDark = themeKey === 'obsidian';
-    const glassGeometry = new THREE.BoxGeometry(2.4, 3.6, 0.95);
-    const etchedTexture = createEtchedTexture(isDark);
-
-    const glassMaterial = new THREE.MeshPhysicalMaterial({
-      color: 0xffffff,
-      transmission: 0.94,
-      opacity: 1,
-      transparent: true,
-      roughness: 0.05,
-      ior: 1.52,
-      thickness: 1.8,
-      specularIntensity: 1.0,
-      clearcoat: 1.0,
-      clearcoatRoughness: 0.08,
-      attenuationColor: 0x65a30d,
-      attenuationDistance: 2.2,
-      map: etchedTexture,
-    });
-
-    const glassMesh = new THREE.Mesh(glassGeometry, glassMaterial);
-    monolithGroup.add(glassMesh);
-
-    // 2. Inner Refractive / Neural Core
-    const coreGeometry = new THREE.OctahedronGeometry(0.75, 1);
-    const coreMaterial = new THREE.MeshStandardMaterial({
-      color: 0xa3e635,
-      emissive: 0x65a30d,
-      emissiveIntensity: 0.85,
-      roughness: 0.2,
-      metalness: 0.5,
-      wireframe: true,
-    });
-    const coreMesh = new THREE.Mesh(coreGeometry, coreMaterial);
-    monolithGroup.add(coreMesh);
-
-    // 3. Glowing Synaptic Nodes inside the Glass
-    const nodesGroup = new THREE.Group();
-    const nodeSpheres = [];
-    const nodeGeo = new THREE.SphereGeometry(0.045, 16, 16);
-    const nodeMat = new THREE.MeshBasicMaterial({
-      color: 0xccff00,
-    });
-
-    const nodePositions = [
-      [-0.7, 1.0, 0.1],
-      [0.6, 0.9, -0.1],
-      [-0.4, 0.2, -0.2],
-      [0.5, -0.3, 0.2],
-      [-0.6, -1.0, 0.1],
-      [0.4, -1.1, -0.1],
-      [0.0, 0.0, 0.25],
-    ];
-
-    nodePositions.forEach((pos) => {
-      const node = new THREE.Mesh(nodeGeo, nodeMat);
-      node.position.set(pos[0], pos[1], pos[2]);
-      nodesGroup.add(node);
-      nodeSpheres.push(node);
-    });
-
-    // Connecting Synaptic Lines
-    const lineMat = new THREE.LineBasicMaterial({
-      color: 0x84cc16,
-      transparent: true,
-      opacity: 0.65,
-    });
-    const linePoints = [];
-    for (let i = 0; i < nodePositions.length - 1; i++) {
-      linePoints.push(new THREE.Vector3(...nodePositions[i]));
-      linePoints.push(new THREE.Vector3(...nodePositions[i + 1]));
+    const particleCount = 90;
+    const particleGeo = new THREE.BufferGeometry();
+    const particlePositions = new Float32Array(particleCount * 3);
+    for (let i = 0; i < particleCount * 3; i += 3) {
+      particlePositions[i] = (Math.random() - 0.5) * 20;
+      particlePositions[i + 1] = (Math.random() - 0.5) * 14;
+      particlePositions[i + 2] = (Math.random() - 0.5) * 8 - 1;
     }
-    const lineGeo = new THREE.BufferGeometry().setFromPoints(linePoints);
-    const lineMesh = new THREE.LineSegments(lineGeo, lineMat);
-    nodesGroup.add(lineMesh);
-    monolithGroup.add(nodesGroup);
-
-    // 4. Soft Shadow underneath
-    const shadowGeo = new THREE.PlaneGeometry(3.6, 3.6);
-    const shadowMat = new THREE.MeshBasicMaterial({
-      map: createShadowTexture(),
+    particleGeo.setAttribute('position', new THREE.BufferAttribute(particlePositions, 3));
+    const particleMat = new THREE.PointsMaterial({
+      color: 0xa3e635,
+      size: 0.045,
       transparent: true,
-      opacity: 0.55,
-      depthWrite: false,
+      opacity: 0.4,
     });
-    const shadowMesh = new THREE.Mesh(shadowGeo, shadowMat);
-    shadowMesh.rotation.x = -Math.PI / 2;
-    shadowMesh.position.set(0, -2.4, 0);
-    monolithGroup.add(shadowMesh);
+    const particleField = new THREE.Points(particleGeo, particleMat);
+    scene.add(particleField);
 
-    // 5. Floating Orbital Blocks (Are.na Idea Cards)
+    // Floating Orbital Blocks (Are.na Idea Cards on outer periphery)
     const floatingCardsGroup = new THREE.Group();
     scene.add(floatingCardsGroup);
 
@@ -419,21 +252,9 @@ export default function AnimatedHeroLanding({ onEnterApp, onNavigateSection }) {
       const sec = Math.min(3, Math.floor(scrollProgress * 4 + 0.1));
       setActiveSection(sec);
 
-      // Scroll-driven Monolith Pose
-      // Section 0 -> 1 -> 2 -> 3
-      const idleTilt = Math.sin(elapsedTime * 0.8) * 0.04;
-      const idleFloat = Math.cos(elapsedTime * 1.1) * 0.06;
-
-      // Pitch (X), Yaw (Y), Roll (Z)
-      monolithGroup.rotation.y = 0.25 + clampedProgress * Math.PI * 1.4;
-      monolithGroup.rotation.x = -0.1 + clampedProgress * 0.35 + idleTilt;
-      monolithGroup.rotation.z = Math.sin(clampedProgress * Math.PI) * 0.15;
-      monolithGroup.position.y = idleFloat - clampedProgress * 0.25;
-
-      // Core rotation
-      coreMesh.rotation.x = elapsedTime * 0.4;
-      coreMesh.rotation.y = elapsedTime * 0.6;
-      coreMesh.scale.setScalar(0.9 + Math.sin(elapsedTime * 2.0) * 0.08);
+      // Subtle rotation of ambient particle field
+      particleField.rotation.y = elapsedTime * 0.025;
+      particleField.rotation.x = Math.sin(elapsedTime * 0.015) * 0.04;
 
       // Floating card parallax & orbital hover
       cardMeshes.forEach((item, idx) => {
@@ -467,7 +288,7 @@ export default function AnimatedHeroLanding({ onEnterApp, onNavigateSection }) {
         container.removeChild(renderer.domElement);
       }
     };
-  }, [themeKey, createEtchedTexture, createCardTexture, createShadowTexture]);
+  }, [themeKey, createCardTexture]);
 
   // Mode Switcher Handler
   const toggleTheme = () => {
