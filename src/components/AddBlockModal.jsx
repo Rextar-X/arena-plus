@@ -39,7 +39,7 @@ export default function AddBlockModal({ onClose, onCreate }) {
       <form onSubmit={handleSubmit} className="space-y-4">
         {/* Type selector */}
         <div>
-          <label className="block text-xs font-medium text-gray-600 mb-2">Block Type</label>
+          <label className="block text-xs font-medium text-zinc-400 mb-2">Block Type</label>
           <div className="grid grid-cols-3 gap-2">
             {TYPES.map(({ id, label, icon: Icon, desc }) => (
               <button
@@ -48,12 +48,12 @@ export default function AddBlockModal({ onClose, onCreate }) {
                 onClick={() => { setType(id); setErrors({}); }}
                 className={`flex flex-col items-center gap-1.5 p-3 rounded-sm border text-center transition-all ${
                   type === id
-                    ? 'border-charcoal-900 bg-cream-200'
-                    : 'border-gray-200 hover:border-gray-300 hover:bg-cream-100'
+                    ? 'border-lime-400 bg-lime-400/10 text-lime-400 shadow-[0_0_12px_rgba(163,230,53,0.15)]'
+                    : 'border-zinc-800 bg-[#14171d] text-zinc-400 hover:border-zinc-700 hover:text-zinc-200'
                 }`}
               >
-                <Icon size={16} className={type === id ? 'text-charcoal-900' : 'text-gray-500'} />
-                <span className={`text-xs font-medium ${type === id ? 'text-charcoal-900' : 'text-gray-600'}`}>{label}</span>
+                <Icon size={16} className={type === id ? 'text-lime-400' : 'text-zinc-500'} />
+                <span className={`text-xs font-medium ${type === id ? 'text-lime-300' : 'text-zinc-400'}`}>{label}</span>
               </button>
             ))}
           </div>
@@ -61,7 +61,7 @@ export default function AddBlockModal({ onClose, onCreate }) {
 
         {/* Title (all types) */}
         <div>
-          <label className="block text-xs font-medium text-gray-600 mb-1">Title {type === 'text' ? '(optional)' : '*'}</label>
+          <label className="block text-xs font-medium text-zinc-400 mb-1">Title {type === 'text' ? '(optional)' : '*'}</label>
           <input
             autoFocus
             value={title}
@@ -75,7 +75,7 @@ export default function AddBlockModal({ onClose, onCreate }) {
         {/* Content based on type */}
         {type === 'text' && (
           <div>
-            <label className="block text-xs font-medium text-gray-600 mb-1">Content *</label>
+            <label className="block text-xs font-medium text-zinc-400 mb-1">Content *</label>
             <textarea
               value={content}
               onChange={(e) => { setContent(e.target.value); setErrors({}); }}
@@ -89,7 +89,7 @@ export default function AddBlockModal({ onClose, onCreate }) {
 
         {(type === 'image' || type === 'link') && (
           <div>
-            <label className="block text-xs font-medium text-gray-600 mb-1">
+            <label className="block text-xs font-medium text-zinc-400 mb-1">
               {type === 'image' ? 'Image URL *' : 'Website URL *'}
             </label>
             <input
@@ -104,7 +104,7 @@ export default function AddBlockModal({ onClose, onCreate }) {
 
         {(type === 'image' || type === 'link') && (
           <div>
-            <label className="block text-xs font-medium text-gray-600 mb-1">Description (optional)</label>
+            <label className="block text-xs font-medium text-zinc-400 mb-1">Description (optional)</label>
             <textarea
               value={description}
               onChange={(e) => setDescription(e.target.value)}
@@ -117,7 +117,7 @@ export default function AddBlockModal({ onClose, onCreate }) {
 
         {/* Image preview */}
         {type === 'image' && url && (
-          <div className="rounded-sm overflow-hidden border border-gray-200">
+          <div className="rounded-sm overflow-hidden border border-zinc-800 bg-[#14171d]">
             <img
               src={url}
               alt="Preview"
