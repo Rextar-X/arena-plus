@@ -2,13 +2,12 @@
 import { useState } from 'react';
 import {
   LayoutDashboard, Compass, FolderOpen, Brain, Settings,
-  ChevronRight, Plus, User, Zap, BookOpen, Inbox, Sparkles
+  ChevronRight, Plus, User, Zap, BookOpen, Inbox
 } from 'lucide-react';
 import useResearchStore from '../store/useResearchStore';
 
 const NAV_ITEMS = [
   { id: 'dashboard', label: 'Dashboard', icon: LayoutDashboard },
-  { id: 'landing', label: '3D Hero Page', icon: Sparkles },
   { id: 'explore', label: 'Explore', icon: Compass },
   { id: 'channels', label: 'My Channels', icon: FolderOpen },
   { id: 'ai-brain', label: 'AI Brain', icon: Brain },
@@ -24,16 +23,23 @@ export default function Sidebar({ activePage, onNavigate, channels }) {
     <aside
       className={`flex flex-col bg-cream-50 border-r border-gray-200 transition-all duration-200 ${expanded ? 'w-56' : 'w-14'} shrink-0 h-screen sticky top-0`}
     >
-      {/* Logo */}
+      {/* Logo - clicking returns to Hero page */}
       <div className="flex items-center gap-2 px-4 py-5 border-b border-gray-200">
-        <div className="w-7 h-7 bg-charcoal-900 rounded-sm flex items-center justify-center shrink-0">
-          <Zap size={14} className="text-white" />
-        </div>
-        {expanded && (
-          <span className="text-sm font-semibold tracking-wide text-charcoal-900">
-            ARENA<span className="text-gray-400">+</span>
-          </span>
-        )}
+        <button
+          onClick={() => onNavigate('landing')}
+          className="flex items-center gap-2 text-left group transition-all"
+          title="Return to Hero Page"
+        >
+          <div className="w-7 h-7 bg-charcoal-900 rounded-sm flex items-center justify-center shrink-0 group-hover:scale-105 group-hover:bg-lime-600 transition-all">
+            <Zap size={14} className="text-white" />
+          </div>
+          {expanded && (
+            <span className="text-sm font-semibold tracking-wide text-charcoal-900 group-hover:text-lime-700 transition-colors">
+              ARENA<span className="text-gray-400 group-hover:text-lime-600 transition-colors">+</span>
+            </span>
+          )}
+        </button>
+
         <button
           onClick={() => setExpanded(!expanded)}
           className="ml-auto text-gray-400 hover:text-gray-600 transition-colors"
